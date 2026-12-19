@@ -74,7 +74,7 @@ const config={
    "https://fairfield-michinoeki-japan.com/en/hotels/kyoto-amanohashidate"
   ],
   [
-   "酒店日文名稱與聯絡",
+   "酒店日文名稱與交通",
    "https://www.marriott.com/ja/hotels/ukyfm-fairfield-kyoto-amanohashidate/overview/"
   ],
   [
@@ -86,20 +86,28 @@ const config={
    "https://trains.willer.co.jp/timetable/"
   ],
   [
-   "宮福線下行官方時刻表",
-   "https://trains.willer.co.jp/wp-content/uploads/2026/03/224dacc22d8d5920de0c31b05309d8f3-1-1.pdf"
+   "京都丹後鐵道 · 福知山出發",
+   "https://trains.willer.co.jp/wp-content/uploads/2026/02/e8619a1f39f89d44231f25b5ad3e7f40-1.pdf#page=1"
   ],
   [
    "JR West HARUKA時刻表",
-   "https://timetable.jr-odekake.net/train-timetable/19971?date=20261218"
+   "https://timetable.jr-odekake.net/station-timetable/3162069001"
   ],
   [
    "JR West 快速時刻表",
-   "https://timetable.jr-odekake.net/train-timetable/257441?date=20261025"
+   "https://timetable.jr-odekake.net/train-timetable/19971?date=20261218"
   ],
   [
    "酒店入住資訊及餐飲",
    "https://whattoexpect.marriott.com/jp/ukyfm"
+  ],
+  [
+   "JR West Kinosaki 13 時刻表",
+   "https://timetable.jr-odekake.net/train-timetable/165451?date=20261218"
+  ],
+  [
+   "宮津市 · 宮福線到站時間",
+   "https://www.city.miyazu.kyoto.jp/uploaded/life/4082_65934_misc.pdf#page=8"
   ]
  ],
  "days": [
@@ -120,15 +128,15 @@ const config={
     },
     {
      "id": "miyazu-transfer",
-     "time": "取JR Pass後 · 班次待查",
+     "time": "關西機場 15:14 或 15:44 → 京都 17:28 → 福知山 19:12 或 19:20 → 宮津 19:43 或 20:15 JST",
      "title": "往宮津首晚酒店",
-     "state": "計劃中"
+     "state": "時刻表參考，未訂座"
     },
     {
      "id": "miyazu-checkin",
      "time": "15:00 JST起（實際抵達待定）",
      "title": "入住 Fairfield by Marriott Kyoto Amanohashidate",
-     "state": "已預訂 · 付款未確認"
+     "state": "已預訂"
     }
    ],
    "name": "香港 · 關西機場 · 宮津",
@@ -310,7 +318,7 @@ const config={
    "hotel",
    "住宿",
    "預訂首晚酒店",
-   "1/10 宮津 · 付款待核實",
+   "1/10 宮津",
    0,
    true
   ],
@@ -319,7 +327,7 @@ const config={
    "train",
    "交通",
    "預約指定席",
-   "HARUKA、Kinosaki · 班次待定",
+   "Kinosaki 全車指定席 · HARUKA 可用自由席",
    1
   ],
   [
@@ -352,14 +360,6 @@ const config={
    "航班",
    "去程網上登機",
    "1/8 08:30 香港時間起",
-   2
-  ],
-  [
-   "hotel-cancel-deadline",
-   "hotel",
-   "住宿",
-   "確認宮津訂房去留",
-   "免費取消至 1/9 22:59 香港時間",
    2
   ],
   [
@@ -453,24 +453,29 @@ const config={
  "legs": [
   [
    [
-    "17:28",
-    "京都",
-    "Kinosaki 13 · 先劃位"
+    "15:14",
+    "關西機場 · HARUKA 34",
+    "16:34 到京都，轉車 54 分鐘"
    ],
    [
-    "18:53",
-    "福知山",
-    "轉車 19 分鐘"
+    "15:44",
+    "或搭 HARUKA 36",
+    "關西機場開出，17:04 到京都，轉車 24 分鐘"
+   ],
+   [
+    "17:28",
+    "京都 · Kinosaki 13",
+    "全車指定席，須先劃位。18:53 到福知山"
    ],
    [
     "19:12",
-    "福知山",
-    "京都丹後鐵道 · 丹後リレー"
+    "福知山 · 丹後リレー 5 號",
+    "19:43 到宮津。設普通車自由席及指定席"
    ],
    [
-    "19:43",
-    "宮津",
-    "步行約 11 分鐘到酒店"
+    "19:20",
+    "或搭京都丹後鐵道普通車",
+    "福知山開出，20:15 到宮津"
    ]
   ],
   [
@@ -551,10 +556,8 @@ const config={
   ]
  ],
  "deadlines": {
-  "hotel-cancel-deadline": "2027-01-09T23:59:00+09:00",
   "checkin-out": "2027-01-08T08:30:00+08:00",
   "checkin-in": "2027-01-15T17:20:00+09:00",
-  "jr-pass-picked": "2027-01-10T14:00:00+09:00",
   "return": "2027-01-16T12:00:00+09:00"
  },
  "flights": [
@@ -594,9 +597,7 @@ const config={
   "name": "Fairfield by Marriott Kyoto Amanohashidate",
   "jp": "フェアフィールド・バイ・マリオット・京都天橋立",
   "address": "京都府宮津市新浜 1994",
-  "phone": "+81 772 47 9800",
   "hours": "1/10 15:00 起入住 · 1/11 11:00 前退房",
-  "cancel": "免費取消至 1/9 23:59 日本時間（香港 22:59），之後取消費 ¥18,810。",
   "walk": "宮津站步行約 11 分鐘（估計 0.9 公里），拖行李或雨雪預留 15–20 分鐘。酒店冇餐廳，夜到建議上最後一程車前買定晚餐。",
   "map": "https://www.google.com/maps/dir/?api=1&origin=Miyazu+Station+Kyoto&destination=Fairfield+by+Marriott+Kyoto+Amanohashidate&travelmode=walking"
  },
@@ -679,13 +680,6 @@ const config={
    "JPY",
    36000,
    1
-  ],
-  [
-   "首晚宮津酒店",
-   1,
-   "JPY",
-   20691,
-   0
   ]
  ],
  "nights": [
@@ -877,13 +871,13 @@ function metrics(c){
 }
 function pie(c,mini=false){let {used,paid,parts,sum,budget,manual}=metrics(c),start=0,stops=parts.map((n,i)=>{let a=start;start+=sum?360*n/sum:0;return colors[i]+' '+a+'deg '+start+'deg'}),percent=budget>0?Math.round(used*100/budget):null;
  return '<div class="inline"><div class="donut" style="background:'+(sum?'conic-gradient('+stops.join(',')+')':'#e7ded1')+'"><div class="hole"><small>'+c+'</small>'+fmt(sum)+'<small>'+(manual?'分配':'已訂')+'</small></div></div><div class="legend">'+config.cats.map((k,i)=>'<div class="split"><span><i style="background:'+colors[i]+'"></i>'+k+'</span><b>'+((manual?valid(state.plan[c][k]):parts[i]>0)?fmt(parts[i]):'—')+'</b></div>').join('')+'</div></div>'+
- '<div class="muted">'+(budget!=null?'預算 '+amt(budget,c)+' · '+(used>budget?'已訂超出 ':'扣除已訂餘下 ')+amt(Math.abs(budget-used),c):'總預算待填 · 餘額未計')+'</div>'+bar(percent||0)+'<small>'+(percent==null?'已訂 '+amt(used,c):'已訂佔預算 '+percent+'%')+(mini?' · 另有 '+(c==='JPY'?'HK$4,316':'¥56,691'):'')+'</small>'}
+ '<div class="muted">'+(budget!=null?'預算 '+amt(budget,c)+' · '+(used>budget?'已訂超出 ':'扣除已訂餘下 ')+amt(Math.abs(budget-used),c):'總預算待填 · 餘額未計')+'</div>'+bar(percent||0)+'<small>'+(percent==null?'已訂 '+amt(used,c):'已訂佔預算 '+percent+'%')+(mini?' · 另有 '+(c==='JPY'?'HK$4,316':'¥36,000'):'')+'</small>'}
 function miniMoney(){return card(head('預算','よさん',link('budget','編輯','textlink'))+pie('JPY',true),'money')}
 const field=(k,l,v)=>'<label class="field">'+l+'<input type="number" inputmode="decimal" min="0" step="any" placeholder="待填" data-num="'+k+'" value="'+esc(v??'')+'"></label>';
 function summary(c){let m=metrics(c);return '<div class="totals">'+[['已訂',m.used],['已付',m.paid],['付款待核實',m.used-m.paid]].map(([n,v])=>'<div><small>'+n+'</small><b>'+amt(v,c)+'</b></div>').join('')+'</div><div class="pad">'+pie(c)+'</div><small>'+(m.manual?'圓環顯示已填分類嘅計劃金額，已訂紀錄保持不變。':'圓環顯示已有訂位。填入分類金額後改為顯示計劃分配。')+'</small>'+(m.manual&&m.budget!=null&&m.sum>m.budget?'<p class="notice">分類分配已超出預算。</p>':'')}
-function ledger(c){let rows=config.costs.filter(t=>t[2]===c&&(ui.bc==='全部'||config.cats[t[1]]===ui.bc)&&(ui.bs==='全部'||t[4]===(ui.bs==='已付'?1:0)));return filters('bs',['全部','已付','付款待核實'])+filters('bc',['全部',...config.cats])+(rows.map(([k,i,u,v,b])=>line(i?'hotel':'ticket',k,config.cats[i]+(config.payer?' · '+config.payer+(b?'已付':'負責'):'')+' · '+(b?'已付':'付款待核實'),'<b>'+amt(v,c)+'</b>')).join('')||empty())}
+function ledger(c){let rows=config.costs.filter(t=>t[2]===c&&(ui.bc==='全部'||config.cats[t[1]]===ui.bc)&&(ui.bs==='全部'||t[4]===(ui.bs==='已付'?1:0)));return filters('bs',['全部','已付','付款待核實'])+filters('bc',['全部',...config.cats])+(rows.map(([k,i,u,v,b])=>line(i?'hotel':'ticket',k,config.cats[i]+' · '+(b?'已付':'付款待核實'),'<b>'+amt(v,c)+'</b>')).join('')||empty())}
 function fx(){return +state.fx>0?'機票估算約 ¥'+fmt(Math.round(config.costs[0][3]*Number(state.fx)))+'，只供參考。':'港幣同日圓分開記錄，未有匯率。'}
-function budget(){let c=ui.cc;return head('預算','よさん')+filters('cc',['JPY','HKD'])+'<div class="cols"><div class="stack">'+card('<div id="summary">'+summary(c)+'</div>')+card(head('已訂項目')+ledger(c))+'</div>'+card(head('預算分配',c)+'<small>填總預算，或者填齊五類自動相加。未填代表未知。</small><div class="fields">'+['total',...config.cats].map(k=>field(k,k==='total'?'總預算':k,state.plan[c][k])).join('')+'</div>'+field('fx','參考匯率 · HK$1 兌日圓',state.fx)+'<small class="pad" id="fx">'+fx()+'</small>'+link('backup','備份本機資料'))+'</div>'}
+function budget(){let c=ui.cc;return head('預算','よさん')+filters('cc',['JPY','HKD'])+'<div class="cols"><div class="stack">'+card('<div id="summary">'+summary(c)+'</div>')+card(head('已訂交通')+'<small>公開金額只計機票及周遊券，住宿費未列入。</small>'+ledger(c))+'</div>'+card(head('預算分配',c)+'<small>填總預算，或者填齊五類自動相加。未填代表未知。</small><div class="fields">'+['total',...config.cats].map(k=>field(k,k==='total'?'總預算':k,state.plan[c][k])).join('')+'</div>'+field('fx','參考匯率 · HK$1 兌日圓',state.fx)+'<small class="pad" id="fx">'+fx()+'</small>'+link('backup','備份本機資料'))+'</div>'}
 function empty(){return '<div class="empty">暫時冇符合嘅資料。<br><button class="btn pad" data-reset>清除篩選</button></div>'}
 function home(){return '<div class="board">'+hero()+flightBox()+ticket()+miniDays()+miniMoney()+weather()+todo()+chart()+'</div>'}
 function eventList(i){return D[i].items.map(x=>tick([x.id,'calendar','',x.title,x.time+' · '+x.state])).join('')}
@@ -891,9 +885,9 @@ function daily(){let rows=D.map((d,i)=>({d,i})).filter(({d,i})=>(ui.dd==='全部
 function itineraryMap(){let [s,k,n,x,y,v]=config.stops[ui.city];return head('路線地圖','ちず')+'<div class="expanded '+(ui.zoom?'zoom':'')+'">'+chart()+'</div><p class="muted">路線示意 · 按城市查看資料，按朱紅鐵路查看轉車方案。金茶色虛線只代表候選地點。</p>'+card(head(s+' · '+k,'',badge(n,v<0?'idle':'ok'))+(v<0?'<p>呢個地點仍然係候選，未有確認日期、住宿或車票。</p>':actions('<button class="btn" data-day="0">1/10 到埗</button>',ui.city===3?'<button class="btn" data-day="1">1/11 退房</button>':ui.city<2?'<button class="btn" data-day="7">1/17 回程</button>':'',link('transport','轉車方案'),ui.city===3?link('arrival','宮津酒店'):''))+btn('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(['Hong Kong International Airport','Kansai International Airport','Kyoto Station','Miyazu Station','Tottori Sand Dunes','Matsue Castle','Osaka Station'][ui.city]),'Google Maps','btn pad'))}
 const railway=i=>config.legs[i].map(([t,s,m])=>'<div class="leg"><time>'+t+'</time><div><b>'+s+'</b><small>'+m+'</small></div></div>').join('');
 function transport(){let r=ui.r;return head('交通','こうつう',link('bookings','來回航班'))+'<p class="notice">1/17 周遊券已過期，回程去關西機場要另付車費。</p>'+filters('tr',['全部','周遊券涵蓋','需預約','另付車費'])+
- (ui.tr==='周遊券涵蓋'?card(head(P.title,'',badge('未取票','warn'))+'<p>'+P.valid+' · '+P.quantity+'</p><p>'+P.scope+'</p><p>'+P.collect+'</p>'+actions(src(7),src(8),src(9))):ui.tr==='需預約'?card(head('指定席安排','',badge('未訂座','warn'))+line('train','關西機場 → 京都','出發前先查 HARUKA 座位。')+line('train','京都 → 福知山','16:25、17:28、18:28 的 Kinosaki 須劃位。')+line('train','滿座備案','17:39 快速及 20:06 大江山快速，普通座毋須預約。')+actions(link('arrival','四個轉車方案'),src(15),src(16))):ui.tr==='另付車費'?card(head('其他交通')+line('train','1/17 回程機場交通','出發地待定，另購車票。')+line('map','南海電鐵、地鐵、巴士及的士','不在本次周遊券涵蓋範圍。往難波可另查南海 Rapi:t 或機場急行。')+src(1)):'<div class="cols"><div class="stack">'+card(head('1/10 · 京都轉車','',badge('未訂座','warn'))+'<p>13:05 關西機場 T1。入境、行李同取票預留 90–120 分鐘或以上。搭 HARUKA 到京都約 75–80 分鐘，轉車預留至少 20 分鐘。</p>'+filters('r',config.railOptions.map((s,i)=>s))+railway(r)+'<small>日本時間 · 已公布時刻表，未核實當日運行。21:13 未必係尾班車。</small><p>'+H.walk+'</p>'+actions(link('arrival','宮津到達卡'),src(13)))+'</div><div class="stack">'+card(head('JR Pass','',badge('未取票','warn'))+'<h3>'+P.title+'</h3><p>'+P.valid+' · '+P.quantity+'</p><p>'+P.scope+'</p><p>'+P.collect+'</p>'+actions(src(7),src(8),src(9)))+card(head('指定席預約')+'<p>HARUKA 及 Kinosaki 先安排座位。17:28 滿座可查 17:39 快速，普通座毋須預約。</p>'+actions(src(15),src(16)))+'</div></div>')}
-function arrival(printing=false){return head('宮津到達卡','みやづ')+'<div class="cols">'+card('<p lang="ja">このホテルまでお願いします。</p><h3 lang="ja">'+H.jp+'</h3><p>'+H.address+'</p>'+btn('tel:+81772479800',H.phone,'textlink')+'<p>'+H.hours+'</p><p>'+H.walk+'</p>'+actions(btn(H.map,'步行導航','btn solid'),link('transport','車程'),link('backup','離線備份')))+card(head('標準特大床房','2 位成人')+'<p>'+H.name+'</p><p>¥20,691 · 已訂，付款未確認</p><small>房價 ¥17,100 ＋ 預估稅 ¥1,881 ＋ 服務費 ¥1,710</small><p class="notice">'+H.cancel+'</p>'+src(10))+'</div>'+(printing?'':card(head('1/10 · 前往宮津','',badge('未訂座','warn'))+'<p>13:05 關西機場 T1 到埗，預留 90–120 分鐘或以上入境、取行李同領取周遊券，再乘 HARUKA 去京都。</p>'+filters('r',config.railOptions)+railway(ui.r)+'<small>日本時間 · 公布時刻表，出發前再確認運行情況。遲到可先買晚餐，酒店內無餐廳。</small>','pad'))}
-function stay(){let free=Date.now()<=Date.parse(config.deadlines['hotel-cancel-deadline']);return head('逐晚住宿','しゅくはく',badge('1 / 7 晚已訂'))+filters('hf',['全部','已預訂','未預訂','可免費取消'])+'<div class="tiles">'+(config.nights.map((v,i)=>ui.hf==='全部'||(v===null?ui.hf==='未預訂':ui.hf==='已預訂'||free&&ui.hf==='可免費取消')?card(head(day(i)+' – '+day(i+1),'',badge(v===null?'未預訂':'已預訂',v===null?'warn':'ok'))+(v===null?'<h3>地區及住宿待確認</h3><small>未收到訂房資料</small>':'<h3>'+H.name+'</h3><small>'+H.hours+'</small><p>'+H.cancel+'</p>'+actions(link('arrival','到達卡'),btn(H.map,'Google Maps'))),'hotelnight'):'').join('')||empty())+'</div>'}
+ (ui.tr==='周遊券涵蓋'?card(head(P.title,'',badge('未取票','warn'))+'<p>'+P.valid+' · '+P.quantity+'</p><p>'+P.scope+'</p><p>'+P.collect+'</p>'+actions(src(7),src(8),src(9))):ui.tr==='需預約'?card(head('指定席安排','',badge('未訂座','warn'))+line('train','關西機場 → 京都','HARUKA 可坐普通車自由席，毋須預約。')+line('train','京都 → 福知山','16:25、17:28、18:28 的 Kinosaki 須劃位。')+line('train','滿座備案','17:39 快速及 20:06 大江山快速，普通座毋須預約。')+actions(link('arrival','四個轉車方案'),src(15),src(18),src(16))):ui.tr==='另付車費'?card(head('其他交通')+line('train','1/17 回程機場交通','出發地待定，另購車票。')+line('map','南海電鐵、地鐵、巴士及的士','不在本次周遊券涵蓋範圍。往難波可另查南海 Rapi:t 或機場急行。')+src(1)):'<div class="cols"><div class="stack">'+card(head('1/10 · 京都轉車','',badge('未訂座','warn'))+'<p>13:05 關西機場 T1。入境、行李同取票預留 90–120 分鐘或以上。HARUKA 普通車有自由席。到京都轉車預留至少 20 分鐘。</p>'+filters('r',config.railOptions.map((s,i)=>s))+railway(r)+'<small>日本時間 · 已公布時刻表，未核實當日運行。21:13 未必係尾班車。</small><p>'+H.walk+'</p>'+actions(link('arrival','宮津到達卡'),src(13),src(14),src(19)))+'</div><div class="stack">'+card(head('JR Pass','',badge('未取票','warn'))+'<h3>'+P.title+'</h3><p>'+P.valid+' · '+P.quantity+'</p><p>'+P.scope+'</p><p>'+P.collect+'</p>'+actions(src(7),src(8),src(9)))+card(head('指定席預約')+'<p>HARUKA 可坐普通車自由席，毋須預約。Kinosaki 全車指定席。17:28 滿座可查 17:39 快速，普通座毋須預約。</p>'+actions(src(15),src(18),src(16)))+'</div></div>')}
+function arrival(printing=false){return head('宮津到達卡','みやづ')+'<div class="cols">'+card('<p lang="ja">このホテルまでお願いします。</p><h3 lang="ja">'+H.jp+'</h3><p>'+H.address+'</p>'+'<p>'+H.hours+'</p><p>'+H.walk+'</p>'+actions(btn(H.map,'步行導航','btn solid'),link('transport','車程'),link('backup','離線備份')))+card(head('首晚住宿','宮津')+'<p>'+H.name+'</p>'+src(10))+'</div>'+(printing?'':card(head('1/10 · 前往宮津','',badge('未訂座','warn'))+'<p>13:05 關西機場 T1 到埗，預留 90–120 分鐘或以上入境、取行李同領取周遊券，再乘 HARUKA 去京都，普通車可用自由席。</p>'+filters('r',config.railOptions)+railway(ui.r)+'<small>日本時間 · 公布時刻表，未確認當日運行及座位。遲到可先買晚餐，酒店內無餐廳。</small>','pad'))}
+function stay(){return head('逐晚住宿','しゅくはく',badge('1 / 7 晚已訂'))+filters('hf',['全部','已預訂','未預訂'])+'<div class="tiles">'+(config.nights.map((v,i)=>ui.hf==='全部'||(v===null?ui.hf==='未預訂':ui.hf==='已預訂')?card(head(day(i)+' – '+day(i+1),'',badge(v===null?'未預訂':'已預訂',v===null?'warn':'ok'))+(v===null?'<h3>地區及住宿待確認</h3><small>未收到訂房資料</small>':'<h3>'+H.name+'</h3><small>'+H.hours+'</small>'+actions(link('arrival','到達卡'),btn(H.map,'Google Maps'))),'hotelnight'):'').join('')||empty())+'</div>'}
 
 function bookings(){return head('HK Express','航班時間均為當地時間')+'<div class="pair">'+config.flights.map(([no,d,a,b,c,x,y,z,check])=>card(head(no,d,badge('已預訂','ok'))+line('plane',a+' '+b,c)+line('map',x+' '+y,z)+line('clock','網上登機開放',check))).join('')+'</div><p class="notice">隨心飛 · 每人每程寄艙 20 kg，機上只計一件小型個人物品。確認信時間，非即時航班狀態。</p>'+actions(src(0),link('stay','酒店'),link('transport','JR Pass'))}
 function more(){return head('更多','そのほか')+'<div class="actions">'+[...config.labels.slice(3,7),['arrival','hotel','宮津到達卡'],['bookings','plane','航班'],['weather','weather','天氣'],['emergency','help','緊急求助'],['backup','save','備份'],['sources','map','官方資料']].map(([a,k,t])=>link(a,ico(k)+t,'card')).join('')+'</div>'}
@@ -930,7 +924,7 @@ document.addEventListener('change',async e=>{
  if(b.id==='import'){try{let f=b.files[0];if(!f||f.size>1000000)throw Error();let j=JSON.parse(await f.text());if(j.trip_id!==config.trip_id||j.schema!==1)throw Error();restore(j.state);save();$('#result').textContent='已匯入個人紀錄'}catch{$('#result').textContent='請選擇呢個旅程嘅有效 JSON 備份。'}b.value=''}
 });
 const sheet=(a,b)=>'<section class="sheet">'+head(a)+b+'</section>';
-function printView(){return sheet(config.tripName+' ｜ 準備清單',card(tasks().map(t=>tick(t,t[3])).join('')))+sheet('1/10 ｜ 交通參考 · 未訂座',chart()+'<div class="pair">'+config.railOptions.map((k,i)=>card(head(k)+railway(i))).join('')+'</div><p>'+P.scope+'</p>')+sheet('到達卡及機票',arrival(true)+bookings())+sheet('每日行程',D.map((d,i)=>line('calendar',day(i)+'　'+d.name,d.sub)).join('')+card('<h3>JR Pass · 1/10–16</h3><p>'+P.collect+'</p><p>1/17 機場交通另計。</p>'))+sheet('預算及緊急求助','<div class="pair">'+card(summary('HKD'))+card(summary('JPY'))+'</div>'+card(phone))}
+function printView(){return sheet(config.tripName+' ｜ 準備清單',card(tasks().map(t=>tick(t,t[3])).join('')))+sheet('1/10 ｜ 日本時間 · 時刻表參考，未確認運行或座位',chart()+'<div class="pair">'+config.railOptions.map((k,i)=>card(head(k)+railway(i))).join('')+'</div><p>HARUKA 可坐普通車自由席。'+P.scope+'</p>')+sheet('到達卡及機票',arrival(true)+bookings())+sheet('每日行程',D.map((d,i)=>line('calendar',day(i)+'　'+d.name,d.sub)).join('')+card('<h3>JR Pass · 1/10–16</h3><p>'+P.collect+'</p><p>1/17 機場交通另計。</p>'))+sheet('預算及緊急求助','<div class="pair">'+card(summary('HKD'))+card(summary('JPY'))+'</div>'+card(phone))}
 const clean='<!doctype html>'+document.documentElement.outerHTML;
 window.onbeforeprint=()=>$('.print').innerHTML=printView();
 window.onhashchange=()=>{render();scrollTo(0,0)};render();setInterval(()=>$('#count').textContent=count(),60000)
