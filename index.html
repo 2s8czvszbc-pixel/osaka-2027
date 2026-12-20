@@ -21,6 +21,7 @@ main{margin-left:var(--aside);padding:0 clamp(15px,1.75vw,34px) 12px}.wrap{max-w
 .mast .pill{white-space:nowrap}.mast .vertical{font-size:10px;border-inline:0;border-block:1px solid #ab915f}
 @media(max-width:420px){.mast .pill .ico{display:none}.mast .sub{font-size:11px}.mast .pill{font-size:11px}}
 @media(max-width:365px){.mast .sub{white-space:normal}.mast .brand{min-width:0}.mast .pill{padding:5px}}
+.routebar button[data-city="4"]{min-width:39px}.routebar{gap:2px}.routebar i{width:5px}@media(max-width:430px){.routebar{gap:1px;padding-inline:5px}.routebar button,.routebar button[data-city="4"]{min-width:33px}.routebar i{width:2px}.board .panorama .pin{font-size:11px}}
 </style></head>
 <body><aside></aside><main><div class="wrap"><header class="mast"></header><div id="view"></div><footer class="foot"></footer></div></main><nav class="mobile" aria-label="手機導覽"></nav><div class="alert" role="status"></div><div class="print"></div>
 <script>
@@ -165,17 +166,19 @@ const config={
     },
     {
      "id": "d11-plan",
-     "time": "待定",
-     "title": "當日活動待確認",
-     "state": "計劃中"
+     "time": "1/11",
+     "title": "前往城崎溫泉",
+     "state": "交通待定"
     }
    ],
-   "name": "宮津酒店退房",
-   "sub": "11:00 前 · 下一站待定",
+   "name": "宮津 → 城崎溫泉",
+   "sub": "前往城崎溫泉",
    "city": [
-    "宮津"
+    "宮津",
+    "城崎溫泉"
    ],
    "categories": [
+    "交通",
     "住宿"
    ],
    "photo": "town"
@@ -185,15 +188,19 @@ const config={
    "items": [
     {
      "id": "d12-plan",
-     "time": "待定",
-     "title": "當日活動待確認",
-     "state": "計劃中"
+     "time": "1/12",
+     "title": "離開城崎溫泉",
+     "state": "下一站待確認"
     }
    ],
-   "name": "行程待安排",
-   "sub": "住宿及景點待定",
-   "city": [],
-   "categories": [],
+   "name": "離開城崎溫泉",
+   "sub": "下一站待定",
+   "city": [
+    "城崎溫泉"
+   ],
+   "categories": [
+    "交通"
+   ],
    "photo": "forest"
   },
   {
@@ -334,8 +341,8 @@ const config={
    "hotel",
    "hotel",
    "住宿",
-   "確認餘下 6 晚住宿",
-   "1/11 入住 · 1/17 退房",
+   "跟進其餘住宿",
+   "其餘行程待確認",
    1
   ],
   [
@@ -630,15 +637,23 @@ const config={
    "宮津",
    "天橋立",
    "1 晚",
-   51,
+   43,
    53,
    0
+  ],
+  [
+   "城崎",
+   "城崎溫泉",
+   "1/11",
+   55,
+   54,
+   1
   ],
   [
    "鳥取",
    "鳥取砂丘",
    "候選",
-   68,
+   67,
    65,
    -1
   ],
@@ -646,7 +661,7 @@ const config={
    "松江",
    "松江城",
    "候選",
-   83,
+   80,
    49,
    -1
   ],
@@ -772,7 +787,7 @@ const config={
   ],
   [
    "hotel",
-   "其餘 6 晚住宿"
+   "其餘住宿"
   ],
   [
    "reserve",
@@ -848,7 +863,7 @@ function weather(){return card(head('天氣','てんき',link('weather','預報'
 function chart(){
  let points=config.stops.map(t=>t.slice(3,5).join(','));
  return card('<div class="panorama">'+head('旅程地圖','たびのちず',current==='map'?'<button class="btn" data-zoom>'+(ui.zoom?'縮小':'放大')+'</button>':link('map','開啟地圖'))+
- '<svg class="trace" data-route style="cursor:pointer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="旅程示意，金色虛線為候選段"><polyline points="'+points.slice(0,4).join(' ')+'" fill="none" stroke="#fff3d4" stroke-width="5" vector-effect="non-scaling-stroke"/><polyline points="'+points.slice(0,4).join(' ')+'" fill="none" stroke="#bc3c27" stroke-dasharray="7 3" stroke-width="3" vector-effect="non-scaling-stroke"/><polyline points="'+points.slice(3).join(' ')+'" fill="none" stroke="#966834" stroke-width="2.5" stroke-dasharray="4 5" vector-effect="non-scaling-stroke"/></svg>'+
+ '<svg class="trace" data-route style="cursor:pointer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="旅程示意，金色虛線為候選段"><polyline points="'+points.slice(0,5).join(' ')+'" fill="none" stroke="#fff3d4" stroke-width="5" vector-effect="non-scaling-stroke"/><polyline points="'+points.slice(0,5).join(' ')+'" fill="none" stroke="#bc3c27" stroke-dasharray="7 3" stroke-width="3" vector-effect="non-scaling-stroke"/><polyline points="'+points.slice(4).join(' ')+'" fill="none" stroke="#966834" stroke-width="2.5" stroke-dasharray="4 5" vector-effect="non-scaling-stroke"/></svg>'+
  '<svg class="compass" viewBox="0 0 50 58" fill="none" stroke="currentColor"><text x="22" y="8" fill="currentColor" stroke="none" font-size="10">N</text><circle cx="25" cy="32" r="18"/><circle cx="25" cy="32" r="15"/><path d="M25 10l4 18 17 4-17 3-4 19-4-19-17-3 17-4Z"/><path fill="currentColor" d="M25 10v22l-4-4zm0 44V32l4 3zM4 32h21l-4 3zm42 0H25l4-4Z"/></svg>'+
  config.stops.map(([s,k,t,x,y,v],j)=>'<button class="pin '+(v<0?'maybe ':'')+(current==='map'&&ui.city===j?'active':'')+'" style="left:'+x+'%;top:'+y+'%" data-city="'+j+'"><i></i><span>'+s+(current==='map'?'<small>'+k+'</small>':'')+'</span></button>').join('')+'<span class="legendnote">朱紅 · 去程規劃　金茶 · 候選　／　非按比例</span></div>','chart')}
 
@@ -881,13 +896,13 @@ function budget(){let c=ui.cc;return head('預算','よさん')+filters('cc',['J
 function empty(){return '<div class="empty">暫時冇符合嘅資料。<br><button class="btn pad" data-reset>清除篩選</button></div>'}
 function home(){return '<div class="board">'+hero()+flightBox()+ticket()+miniDays()+miniMoney()+weather()+todo()+chart()+'</div>'}
 function eventList(i){return D[i].items.map(x=>tick([x.id,'calendar','',x.title,x.time+' · '+x.state])).join('')}
-function daily(){let rows=D.map((d,i)=>({d,i})).filter(({d,i})=>(ui.dd==='全部'||ui.dd===day(i))&&(ui.dc==='全部'||d.city.includes(ui.dc))&&(ui.df==='全部'||d.categories.includes(ui.df)));return head('每日行程','にってい',badge(rows.length+' 日'))+card(filters('dd',['全部',...D.map((_,i)=>day(i))])+filters('dc',['全部','香港','關西機場','京都','宮津','鳥取','松江','大阪'])+filters('df',['全部','交通','住宿','餐廳','景點','航班']))+'<div class="stack pad">'+(rows.map(({d,i})=>'<details class="card tday" '+(ui.dd===day(i)?'open':'')+'><summary class="summary">'+date(i)+'<div class="grow"><h3>'+d.name+'</h3><small>'+d.sub+'</small></div>'+photo(d.photo)+'</summary><div class="content full">'+eventList(i)+'<p>'+[i===0?'宮津 · 已預訂首晚':i===7?'回港 · JR Pass 已過期':'住宿、交通及活動待確認']+'</p>'+actions(i===0?link('arrival','日文到達卡'):link('stay','住宿'),link('transport','交通'),link('weather','天氣'))+'<label class="field pad">當日筆記<textarea data-note="'+i+'" maxlength="20000" placeholder="只存喺呢個瀏覽器，請勿輸入敏感資料。">'+esc(state.notes[d.date])+'</textarea></label></div></details>').join('')||empty())+'</div>'}
-function itineraryMap(){let [s,k,n,x,y,v]=config.stops[ui.city];return head('路線地圖','ちず')+'<div class="expanded '+(ui.zoom?'zoom':'')+'">'+chart()+'</div><p class="muted">路線示意 · 按城市查看資料，按朱紅鐵路查看轉車方案。金茶色虛線只代表候選地點。</p>'+card(head(s+' · '+k,'',badge(n,v<0?'idle':'ok'))+(v<0?'<p>呢個地點仍然係候選，未有確認日期、住宿或車票。</p>':actions('<button class="btn" data-day="0">1/10 到埗</button>',ui.city===3?'<button class="btn" data-day="1">1/11 退房</button>':ui.city<2?'<button class="btn" data-day="7">1/17 回程</button>':'',link('transport','轉車方案'),ui.city===3?link('arrival','宮津酒店'):''))+btn('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(['Hong Kong International Airport','Kansai International Airport','Kyoto Station','Miyazu Station','Tottori Sand Dunes','Matsue Castle','Osaka Station'][ui.city]),'Google Maps','btn pad'))}
+function daily(){let rows=D.map((d,i)=>({d,i})).filter(({d,i})=>(ui.dd==='全部'||ui.dd===day(i))&&(ui.dc==='全部'||d.city.includes(ui.dc))&&(ui.df==='全部'||d.categories.includes(ui.df)));return head('每日行程','にってい',badge(rows.length+' 日'))+card(filters('dd',['全部',...D.map((_,i)=>day(i))])+filters('dc',['全部','香港','關西機場','京都','宮津','城崎溫泉','鳥取','松江','大阪'])+filters('df',['全部','交通','住宿','餐廳','景點','航班']))+'<div class="stack pad">'+(rows.map(({d,i})=>'<details class="card tday" '+(ui.dd===day(i)?'open':'')+'><summary class="summary">'+date(i)+'<div class="grow"><h3>'+d.name+'</h3><small>'+d.sub+'</small></div>'+photo(d.photo)+'</summary><div class="content full">'+eventList(i)+'<p>'+[i===0?'宮津 · 已預訂首晚':i===1?'前往城崎溫泉':i===2?'離開城崎溫泉，下一站待確認':i===7?'回港 · JR Pass 已過期':'住宿、交通及活動待確認']+'</p>'+actions(i===0?link('arrival','日文到達卡'):link('stay','住宿'),link('transport','交通'),link('weather','天氣'))+'<label class="field pad">當日筆記<textarea data-note="'+i+'" maxlength="20000" placeholder="只存喺呢個瀏覽器，請勿輸入敏感資料。">'+esc(state.notes[d.date])+'</textarea></label></div></details>').join('')||empty())+'</div>'}
+function itineraryMap(){let [s,k,n,x,y,v]=config.stops[ui.city];return head('路線地圖','ちず')+'<div class="expanded '+(ui.zoom?'zoom':'')+'">'+chart()+'</div><p class="muted">路線示意 · 按城市查看資料，按朱紅鐵路查看轉車方案。金茶色虛線只代表候選地點。</p>'+card(head(s+' · '+k,'',badge(n,v<0?'idle':'ok'))+(v<0?'<p>呢個地點仍然係候選，未有確認日期、住宿或車票。</p>':ui.city===4?actions('<button class="btn" data-day="1">1/11 前往城崎</button>','<button class="btn" data-day="2">1/12 離開</button>'):actions('<button class="btn" data-day="0">1/10 到埗</button>',ui.city===3?'<button class="btn" data-day="1">1/11 退房</button>':ui.city<2?'<button class="btn" data-day="7">1/17 回程</button>':'',link('transport','轉車方案'),ui.city===3?link('arrival','宮津酒店'):''))+btn('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(['Hong Kong International Airport','Kansai International Airport','Kyoto Station','Miyazu Station','Kinosaki Onsen','Tottori Sand Dunes','Matsue Castle','Osaka Station'][ui.city]),'Google Maps','btn pad'))}
 const railway=i=>config.legs[i].map(([t,s,m])=>'<div class="leg"><time>'+t+'</time><div><b>'+s+'</b><small>'+m+'</small></div></div>').join('');
 function transport(){let r=ui.r;return head('交通','こうつう',link('bookings','來回航班'))+'<p class="notice">1/17 周遊券已過期，回程去關西機場要另付車費。</p>'+filters('tr',['全部','周遊券涵蓋','需預約','另付車費'])+
  (ui.tr==='周遊券涵蓋'?card(head(P.title,'',badge('未取票','warn'))+'<p>'+P.valid+' · '+P.quantity+'</p><p>'+P.scope+'</p><p>'+P.collect+'</p>'+actions(src(7),src(8),src(9))):ui.tr==='需預約'?card(head('指定席安排','',badge('未訂座','warn'))+line('train','關西機場 → 京都','HARUKA 可坐普通車自由席，毋須預約。')+line('train','京都 → 福知山','16:25、17:28、18:28 的 Kinosaki 須劃位。')+line('train','滿座備案','17:39 快速及 20:06 大江山快速，普通座毋須預約。')+actions(link('arrival','四個轉車方案'),src(15),src(18),src(16))):ui.tr==='另付車費'?card(head('其他交通')+line('train','1/17 回程機場交通','出發地待定，另購車票。')+line('map','南海電鐵、地鐵、巴士及的士','不在本次周遊券涵蓋範圍。往難波可另查南海 Rapi:t 或機場急行。')+src(1)):'<div class="cols"><div class="stack">'+card(head('1/10 · 京都轉車','',badge('未訂座','warn'))+'<p>13:05 關西機場 T1。入境、行李同取票預留 90–120 分鐘或以上。HARUKA 普通車有自由席。到京都轉車預留至少 20 分鐘。</p>'+filters('r',config.railOptions.map((s,i)=>s))+railway(r)+'<small>日本時間 · 已公布時刻表，未核實當日運行。21:13 未必係尾班車。</small><p>'+H.walk+'</p>'+actions(link('arrival','宮津到達卡'),src(13),src(14),src(19)))+'</div><div class="stack">'+card(head('JR Pass','',badge('未取票','warn'))+'<h3>'+P.title+'</h3><p>'+P.valid+' · '+P.quantity+'</p><p>'+P.scope+'</p><p>'+P.collect+'</p>'+actions(src(7),src(8),src(9)))+card(head('指定席預約')+'<p>HARUKA 可坐普通車自由席，毋須預約。Kinosaki 全車指定席。17:28 滿座可查 17:39 快速，普通座毋須預約。</p>'+actions(src(15),src(18),src(16)))+'</div></div>')}
 function arrival(printing=false){return head('宮津到達卡','みやづ')+'<div class="cols">'+card('<p lang="ja">このホテルまでお願いします。</p><h3 lang="ja">'+H.jp+'</h3><p>'+H.address+'</p>'+'<p>'+H.hours+'</p><p>'+H.walk+'</p>'+actions(btn(H.map,'步行導航','btn solid'),link('transport','車程'),link('backup','離線備份')))+card(head('首晚住宿','宮津')+'<p>'+H.name+'</p>'+src(10))+'</div>'+(printing?'':card(head('1/10 · 前往宮津','',badge('未訂座','warn'))+'<p>13:05 關西機場 T1 到埗，預留 90–120 分鐘或以上入境、取行李同領取周遊券，再乘 HARUKA 去京都，普通車可用自由席。</p>'+filters('r',config.railOptions)+railway(ui.r)+'<small>日本時間 · 公布時刻表，未確認當日運行及座位。遲到可先買晚餐，酒店內無餐廳。</small>','pad'))}
-function stay(){return head('逐晚住宿','しゅくはく',badge('1 / 7 晚已訂'))+filters('hf',['全部','已預訂','未預訂'])+'<div class="tiles">'+(config.nights.map((v,i)=>ui.hf==='全部'||(v===null?ui.hf==='未預訂':ui.hf==='已預訂')?card(head(day(i)+' – '+day(i+1),'',badge(v===null?'未預訂':'已預訂',v===null?'warn':'ok'))+(v===null?'<h3>地區及住宿待確認</h3><small>未收到訂房資料</small>':'<h3>'+H.name+'</h3><small>'+H.hours+'</small>'+actions(link('arrival','到達卡'),btn(H.map,'Google Maps'))),'hotelnight'):'').join('')||empty())+'</div>'}
+function stay(){return head('逐晚住宿','しゅくはく',badge('公開行程'))+filters('hf',['全部','已預訂','未預訂'])+'<div class="tiles">'+(config.nights.map((v,i)=>i===1?(ui.hf==='全部'?card(head('1/11 – 1/12')+'<h3>城崎溫泉</h3><small>1/11 前往 · 1/12 離開</small>','hotelnight'):''):ui.hf==='全部'||(v===null?ui.hf==='未預訂':ui.hf==='已預訂')?card(head(day(i)+' – '+day(i+1),'',badge(v===null?'未預訂':'已預訂',v===null?'warn':'ok'))+(v===null?'<h3>地區及住宿待確認</h3><small>未收到訂房資料</small>':'<h3>'+H.name+'</h3><small>'+H.hours+'</small>'+actions(link('arrival','到達卡'),btn(H.map,'Google Maps'))),'hotelnight'):'').join('')||empty())+'</div>'}
 
 function bookings(){return head('HK Express','航班時間均為當地時間')+'<div class="pair">'+config.flights.map(([no,d,a,b,c,x,y,z,check])=>card(head(no,d,badge('已預訂','ok'))+line('plane',a+' '+b,c)+line('map',x+' '+y,z)+line('clock','網上登機開放',check))).join('')+'</div><p class="notice">隨心飛 · 每人每程寄艙 20 kg，機上只計一件小型個人物品。確認信時間，非即時航班狀態。</p>'+actions(src(0),link('stay','酒店'),link('transport','JR Pass'))}
 function more(){return head('更多','そのほか')+'<div class="actions">'+[...config.labels.slice(3,7),['arrival','hotel','宮津到達卡'],['bookings','plane','航班'],['weather','weather','天氣'],['emergency','help','緊急求助'],['backup','save','備份'],['sources','map','官方資料']].map(([a,k,t])=>link(a,ico(k)+t,'card')).join('')+'</div>'}
