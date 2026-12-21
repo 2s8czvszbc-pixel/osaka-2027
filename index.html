@@ -22,12 +22,29 @@ main{margin-left:var(--aside);padding:0 clamp(15px,1.75vw,34px) 12px}.wrap{max-w
 @media(max-width:420px){.mast .pill .ico{display:none}.mast .sub{font-size:11px}.mast .pill{font-size:11px}}
 @media(max-width:365px){.mast .sub{white-space:normal}.mast .brand{min-width:0}.mast .pill{padding:5px}}
 .routebar button[data-city="4"]{min-width:39px}.routebar{gap:2px}.routebar i{width:5px}@media(max-width:430px){.routebar{gap:1px;padding-inline:5px}.routebar button,.routebar button[data-city="4"]{min-width:33px}.routebar i{width:2px}.board .panorama .pin{font-size:11px}}
+
+.paid-pair{display:grid;gap:12px;margin:12px 0;font-variant-numeric:tabular-nums}
+.paid-pair>div{padding-left:12px;border-left:3px solid #c73e2e}
+.paid-pair>div+div{border-color:#b28a47}
+.paid-pair strong{display:block;font:700 clamp(22px,1.85vw,32px)/1.35 var(--serif);color:#1e2a5a}
+.paid-by{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}
+.expenses{margin-bottom:24px}
+.expenses .line>b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.money .textlink{font-size:14px}
+@media(min-width:640px) and (max-width:1120px){.money .paid-pair strong{font-size:20px}}
 </style></head>
 <body><aside></aside><main><div class="wrap"><header class="mast"></header><div id="view"></div><footer class="foot"></footer></div></main><nav class="mobile" aria-label="手機導覽"></nav><div class="alert" role="status"></div><div class="print"></div>
 <script>
 // 旅程設定：候選城市不代表已預訂。nights 及 weather 中的 null 是待填資料。
 // days 各日可加入行程項目、地點及分類。個人預算只存本機。
 const config={
+ // 公開帳目只用角色代稱。未核實的款項不填金額，亦不計入實付。
+ "expenses": [
+  {"item":"來回機票","icon":"plane","who":"旅伴","currency":"HKD","amount":4316},
+  {"item":"JR Pass","icon":"ticket","who":"旅伴","currency":"JPY","amount":36000},
+  {"item":"城崎銀花住宿","icon":"hotel","who":"旅伴","currency":"HKD","amount":6343.16},
+  {"item":"宮津首晚住宿","icon":"hotel","who":"旅伴","currency":"JPY","amount":null}
+ ],
  "trip_id": "osaka-2027-01",
  "sources": [
   [
@@ -782,7 +799,7 @@ const config={
   [
    "budget",
    "wallet",
-   "預算",
+   "開支與預算",
    "よさん"
   ],
   [
@@ -935,7 +952,7 @@ function packing(){let all=tasks(),list=all.filter(t=>(ui.tg==='全部'||t[2]===
  const rank=t=>done(t[0])?4:status(t)[1]==='urgent'?0:t[5]||3;list.sort((a,b)=>rank(a)-rank(b));
  return head('跟進清單','チェックリスト',badge(list.length+' 項'))+'<div class="cols">'+card(meter(all)+filters('tf',['全部','待辦','優先','有日期','完成'])+filters('tg',['全部','住宿','交通','航班','證件','行李','其他'])+(list.map(t=>tick(t)).join('')||empty()),'full')+'<div class="stack">'+card(head('新增待辦')+'<form id="newTask"><label class="field">項目<input maxlength="60" name="task" required placeholder="例如　下載離線地圖"></label><button class="btn solid pad">加入清單</button></form><small>剔選只改呢部裝置嘅清單，唔會代辦交易或取消預訂。</small>')+card(head('重要日期')+all.filter(t=>t[5]===2).map(t=>line(t[1],t[3],t[4],badge(...status(t)))).join(''))+'</div></div>'}
 const colors=['#243265','#c7442e','#b28a47','#568376','#887191'],symbol=c=>c==='HKD'?'HK$':'¥',amt=(n,c)=>symbol(c)+fmt(n);
-// 分享版只用訪客喺本機輸入嘅預算。
+// 訪客本機預算獨立於已確認開支。
 function metrics(c){
  const plan=state.plan[c],manual=config.cats.some(k=>valid(plan[k])),parts=config.cats.map(k=>valid(plan[k])?Number(plan[k]):0),sum=parts.reduce((a,b)=>a+b,0),budget=valid(plan.total)?Number(plan.total):config.cats.every(k=>valid(plan[k]))?sum:null;
  return {parts,sum,budget,manual}
@@ -943,11 +960,34 @@ function metrics(c){
 function pie(c,mini=false){let {parts,sum,budget,manual}=metrics(c),start=0,stops=parts.map((n,i)=>{let a=start;start+=sum?360*n/sum:0;return colors[i]+' '+a+'deg '+start+'deg'}),percent=budget>0?Math.round(sum*100/budget):null;
  return '<div class="inline"><div class="donut" style="background:'+(sum?'conic-gradient('+stops.join(',')+')':'#e7ded1')+'"><div class="hole"><small>'+c+'</small>'+(manual?fmt(sum):'—')+'<small>'+(manual?'已分配':'待填')+'</small></div></div><div class="legend">'+config.cats.map((k,i)=>'<div class="split"><span><i style="background:'+colors[i]+'"></i>'+k+'</span><b>'+(valid(state.plan[c][k])?fmt(parts[i]):'—')+'</b></div>').join('')+'</div></div>'+
  '<div class="muted">'+(budget!=null?'預算 '+amt(budget,c)+' · '+(sum>budget?'超出 ':'未分配 ')+amt(Math.abs(budget-sum),c):'總預算待填 · 餘額未計')+'</div>'+bar(percent||0)+'<small>'+(percent==null?'':('已分配 '+percent+'% · '))+'只存本機</small>'}
-function miniMoney(){return card(head('預算','よさん',link('budget','編輯','textlink'))+pie('JPY',true),'money')}
+// 先以整數仙／日圓加總，再按原幣顯示。
+const paidRows=()=>config.expenses.filter(x=>x.amount!=null);
+function paidTotal(c,rows=paidRows()){
+ const unit=c==='HKD'?100:1;
+ return rows.filter(x=>x.currency===c).reduce((n,x)=>n+Math.round(x.amount*unit),0)/unit
+}
+function paidSummary(){
+ const list=paidRows();
+ return '<div class="paid-pair">'+['HKD','JPY'].map(c=>'<div><small>'+(c==='HKD'?'港幣':'日圓')+' · '+list.filter(x=>x.currency===c).length+' 筆</small><strong>'+amt(paidTotal(c),c)+'</strong></div>').join('')+'</div>'
+}
+function paidBy(){
+ const list=paidRows();
+ return [...new Set(list.map(x=>x.who))].map(w=>{
+ const mine=list.filter(x=>x.who===w);
+ return '<div class="paid-by">'+badge(w,'ok')+'<span>已付 '+mine.length+' 筆</span></div>'
+ }).join('')
+}
+function miniMoney(){return card(head('實付總額','',link('budget','明細與預算','textlink'))+paidSummary()+paidBy(),'money')}
+function expensePanel(){
+ let pending=config.expenses.filter(x=>x.amount==null);
+ return '<div class="cols expenses">'+card(head('實付總額','',badge(paidRows().length+' 筆已付','ok'))+paidSummary()+paidBy()+'<small class="pad">港幣同日圓分開計，只包括已確認付款嘅項目。</small>')+
+ card(head('逐筆開支')+paidRows().map(x=>line(x.icon,x.item,x.who+' 已付','<b>'+amt(x.amount,x.currency)+'</b>')).join('')+
+ pending.map(x=>line(x.icon,x.item,x.who+' 負責 · 未計入實付',badge('待核實','warn'))).join(''))+'</div>'
+}
 const field=(k,l,v)=>'<label class="field">'+l+'<input type="number" inputmode="decimal" min="0" step="any" placeholder="待填" data-num="'+k+'" value="'+esc(v??'')+'"></label>';
 function summary(c){return pie(c)}
-function fx(){const v=metrics('HKD').budget;return +state.fx>0&&v!=null?'港幣預算折合約 ¥'+fmt(Math.round(v*Number(state.fx)))+'，只供參考。':'兩種貨幣分開計算。填寫港幣預算及匯率後可查看日圓估算。'}
-function budget(){let c=ui.cc;return head('預算','よさん')+filters('cc',['JPY','HKD'])+'<div class="cols"><div class="stack">'+card('<div id="summary">'+summary(c)+'</div>')+card(head('個人預算')+'<small>金額只保留喺目前瀏覽器，其他訪客睇唔到你輸入嘅預算。</small>')+'</div>'+card(head('預算分配',c)+'<small>填總預算，或者填齊五類自動相加。未填代表未知。</small><div class="fields">'+['total',...config.cats].map(k=>field(k,k==='total'?'總預算':k,state.plan[c][k])).join('')+'</div>'+field('fx','參考匯率 · HK$1 兌日圓',state.fx)+'<small class="pad" id="fx">'+fx()+'</small>'+link('backup','備份本機資料'))+'</div>'}
+function fx(){const v=metrics('HKD').budget,r=+state.fx;return r>0?'按自訂匯率，兩種貨幣實付合計約 HK$'+fmt(paidTotal('HKD')+paidTotal('JPY')/r)+'。'+(v!=null?'港幣預算折合約 ¥'+fmt(Math.round(v*r))+'。':''):'填寫參考匯率，可估算兩種貨幣合共用咗幾多港幣。'}
+function budget(){let c=ui.cc;return head('旅程開支','ししゅつ')+expensePanel()+head('個人預算','よさん')+filters('cc',['JPY','HKD'])+'<div class="cols"><div class="stack">'+card('<div id="summary">'+summary(c)+'</div>')+card(head('本機設定')+'<small>你填寫嘅預算同匯率只存喺呢個瀏覽器，唔會改動公開嘅實付紀錄。</small>')+'</div>'+card(head('預算分配',c)+'<small>填總預算，或者填齊五類自動相加。未填代表未知。</small><div class="fields">'+['total',...config.cats].map(k=>field(k,k==='total'?'總預算':k,state.plan[c][k])).join('')+'</div>'+field('fx','參考匯率 · HK$1 兌日圓',state.fx)+'<small class="pad" id="fx">'+fx()+'</small>'+link('backup','備份本機資料'))+'</div>'}
 function empty(){return '<div class="empty">暫時冇符合嘅資料。<br><button class="btn pad" data-reset>清除篩選</button></div>'}
 function home(){return '<div class="board">'+hero()+flightBox()+ticket()+miniDays()+miniMoney()+weather()+todo()+chart()+'</div>'}
 function eventList(i){return D[i].items.map(x=>tick([x.id,'calendar','',x.title,x.time+' · '+x.state])).join('')}
@@ -1007,7 +1047,7 @@ document.addEventListener('change',async e=>{
  if(b.id==='import'){try{let f=b.files[0];if(!f||f.size>1000000)throw Error();let j=JSON.parse(await f.text());if(j.trip_id!==config.trip_id||j.schema!==1)throw Error();restore(j.state);save();$('#result').textContent='已匯入個人紀錄'}catch{$('#result').textContent='請選擇呢個旅程嘅有效 JSON 備份。'}b.value=''}
 });
 const sheet=(a,b)=>'<section class="sheet">'+head(a)+b+'</section>';
-function printView(){return sheet(config.tripName+' ｜ 準備清單',card(tasks().map(t=>tick(t,t[3])).join('')))+sheet('1/10 ｜ 日本時間 · 時刻表參考，未確認運行或座位',chart()+'<div class="pair">'+config.railOptions.map((k,i)=>card(head(k)+railway(i))).join('')+'</div><p>HARUKA 可坐普通車自由席。'+P.scope+'</p>')+sheet('到達卡及機票',arrival(true)+bookings())+sheet('1/11 – 12 ｜ 銀花接送',ginka())+sheet('每日行程',D.map((d,i)=>line('calendar',day(i)+'　'+d.name,d.sub)).join('')+card('<h3>JR Pass · 1/10–16</h3><p>'+P.collect+'</p><p>1/17 機場交通另計。</p>'))+sheet('預算及緊急求助','<div class="pair">'+card(summary('HKD'))+card(summary('JPY'))+'</div>'+card(phone))}
+function printView(){return sheet(config.tripName+' ｜ 準備清單',card(tasks().map(t=>tick(t,t[3])).join('')))+sheet('1/10 ｜ 日本時間 · 時刻表參考，未確認運行或座位',chart()+'<div class="pair">'+config.railOptions.map((k,i)=>card(head(k)+railway(i))).join('')+'</div><p>HARUKA 可坐普通車自由席。'+P.scope+'</p>')+sheet('到達卡及機票',arrival(true)+bookings())+sheet('1/11 – 12 ｜ 銀花接送',ginka())+sheet('每日行程',D.map((d,i)=>line('calendar',day(i)+'　'+d.name,d.sub)).join('')+card('<h3>JR Pass · 1/10–16</h3><p>'+P.collect+'</p><p>1/17 機場交通另計。</p>'))+sheet('旅程開支',expensePanel())+sheet('預算及緊急求助','<div class="pair">'+card(summary('HKD'))+card(summary('JPY'))+'</div>'+card(phone))}
 const clean='<!doctype html>'+document.documentElement.outerHTML;
 window.onbeforeprint=()=>$('.print').innerHTML=printView();
 window.onhashchange=()=>{render();scrollTo(0,0)};render();setInterval(()=>$('#count').textContent=count(),60000)
