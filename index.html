@@ -66,6 +66,14 @@ const config={
    "who": "旅伴",
    "currency": "JPY",
    "amount": null
+  },
+  {
+   "id": "matsue",
+   "item": "御宿 野乃松江 · 1/12 – 1/14",
+   "icon": "hotel",
+   "who": "你",
+   "currency": "JPY",
+   "amount": null
   }
  ],
  "trip_id": "osaka-2027-01",
@@ -1045,11 +1053,16 @@ function paidBy(){
  }).join('')
 }
 function miniMoney(){return card(head('實付總額','',link('budget','明細與預算','textlink'))+paidSummary()+paidBy(),'money')}
+// 未確認付款只顯示負責人代稱，公開資料不填金額。
+function matsueStatus(){
+ const row=config.expenses.find(x=>x.id==='matsue');
+ return row.amount==null?row.who+'負責 · 未確認已付款':row.who+'已付 · '+amt(row.amount,row.currency)
+}
 function expensePanel(){
  let pending=config.expenses.filter(x=>x.amount==null);
  return '<div class="cols expenses">'+card(head('實付總額','',badge(paidRows().length+' 筆已付','ok'))+paidSummary()+paidBy()+'<small class="pad">港幣同日圓分開計，只包括已確認付款嘅項目。</small>')+
  card(head('逐筆開支')+paidRows().map(x=>line(x.icon,x.item,x.who+' 已付','<b>'+amt(x.amount,x.currency)+'</b>')).join('')+
- pending.map(x=>line(x.icon,x.item,x.who+' 負責 · 未計入實付',badge('待核實','warn'))).join(''))+'</div>'
+ pending.map(x=>x.id==='matsue'?line(x.icon,x.item,matsueStatus(),badge('未計入實付','warn')):line(x.icon,x.item,x.who+' 負責 · 未計入實付',badge('待核實','warn'))).join(''))+'</div>'
 }
 const field=(k,l,v)=>'<label class="field">'+l+'<input type="number" inputmode="decimal" min="0" step="any" placeholder="待填" data-num="'+k+'" value="'+esc(v??'')+'"></label>';
 function summary(c){return pie(c)}
@@ -1064,11 +1077,11 @@ const railway=i=>config.legs[i].map(([t,s,m])=>'<div class="leg"><time>'+t+'</ti
 function transport(){let r=ui.r;return head('交通','こうつう',link('bookings','來回航班'))+link('ginka','1/11 接車、1/12 送站 · 銀花（兩程未預約）','textlink')+'<p class="notice">1/17 周遊券已過期，回程去關西機場要另付車費。</p>'+filters('tr',['全部','周遊券涵蓋','需預約','另付車費'])+
  (ui.tr==='周遊券涵蓋'?card(head(P.title,'',badge('未取票','warn'))+'<p>'+P.valid+' · '+P.quantity+'</p><p>'+P.scope+'</p><p>'+P.collect+'</p>'+actions(src(7),src(8),src(9))):ui.tr==='需預約'?card(head('指定席安排','',badge('未訂座','warn'))+line('train','關西機場 → 京都','HARUKA 可坐普通車自由席，毋須預約。')+line('train','京都 → 福知山','16:25、17:28、18:28 的 Kinosaki 須劃位。')+line('train','滿座備案','17:39 快速及 20:06 大江山快速，普通座毋須預約。')+actions(link('arrival','四個轉車方案'),src(15),src(18),src(16))):ui.tr==='另付車費'?card(head('其他交通')+line('train','1/17 回程機場交通','出發地待定，另購車票。')+line('map','南海電鐵、地鐵、巴士及的士','不在本次周遊券涵蓋範圍。往難波可另查南海 Rapi:t 或機場急行。')+src(1)):'<div class="cols"><div class="stack">'+card(head('1/10 · 京都轉車','',badge('未訂座','warn'))+'<p>13:05 關西機場 T1。入境、行李同取票預留 90–120 分鐘或以上。HARUKA 普通車有自由席。到京都轉車預留至少 20 分鐘。</p>'+filters('r',config.railOptions.map((s,i)=>s))+railway(r)+'<small>日本時間 · 已公布時刻表，未核實當日運行。21:13 未必係尾班車。</small><p>'+H.walk+'</p>'+actions(link('arrival','宮津到達卡'),src(13),src(14),src(19)))+'</div><div class="stack">'+card(head('JR Pass','',badge('未取票','warn'))+'<h3>'+P.title+'</h3><p>'+P.valid+' · '+P.quantity+'</p><p>'+P.scope+'</p><p>'+P.collect+'</p>'+actions(src(7),src(8),src(9)))+card(head('指定席預約')+'<p>HARUKA 可坐普通車自由席，毋須預約。Kinosaki 全車指定席。17:28 滿座可查 17:39 快速，普通座毋須預約。</p>'+actions(src(15),src(18),src(16)))+'</div></div>')}
 function arrival(printing=false){return head('宮津到達卡','みやづ')+'<div class="cols">'+card('<p lang="ja">このホテルまでお願いします。</p><h3 lang="ja">'+H.jp+'</h3><p>'+H.address+'</p>'+'<p>'+H.hours+'</p><p>'+H.walk+'</p>'+actions(btn(H.map,'步行導航','btn solid'),link('transport','車程'),link('backup','離線備份')))+card(head('首晚住宿','宮津')+'<p>'+H.name+'</p>'+src(10))+'</div>'+(printing?'':card(head('1/10 · 前往宮津','',badge('未訂座','warn'))+'<p>13:05 關西機場 T1 到埗，預留 90–120 分鐘或以上入境、取行李同領取周遊券，再乘 HARUKA 去京都，普通車可用自由席。</p>'+filters('r',config.railOptions)+railway(ui.r)+'<small>日本時間 · 公布時刻表，未確認當日運行及座位。遲到可先買晚餐，酒店內無餐廳。</small>','pad'))}
-function matsue(){const m=config.matsue;return head('松江住宿','まつえ',badge(m.dates,'ok'))+'<div class="cols">'+card('<h3 lang="ja">'+m.name+'</h3><small>'+m.en+'</small><p lang="ja">'+m.address+'</p>'+actions(btn(m.map,'酒店地圖','btn solid')))+card(head('1/12 – 1/14','',badge('已預訂','ok'))+'<p>1/12 從城崎溫泉前往松江，連住兩晚。1/14 退房，下一站待定。</p>'+actions('<button class="btn" data-day="2">1/12 行程</button>','<button class="btn" data-day="3">1/13 行程</button>','<button class="btn" data-day="4">1/14 行程</button>'))+'</div>'+actions(link('stay','逐晚住宿'),link('ginka','銀花送站'))}
+function matsue(){const m=config.matsue;return head('松江住宿','まつえ',badge(m.dates,'ok'))+'<div class="cols">'+card('<h3 lang="ja">'+m.name+'</h3><small>'+m.en+'</small><p lang="ja">'+m.address+'</p>'+actions(btn(m.map,'酒店地圖','btn solid')))+card(head('1/12 – 1/14','',badge('已預訂','ok'))+'<p>1/12 從城崎溫泉前往松江，連住兩晚。1/14 退房，下一站待定。</p><p class="notice">'+matsueStatus()+'</p>'+actions(link('budget','開支明細'),'<button class="btn" data-day="2">1/12 行程</button>','<button class="btn" data-day="3">1/13 行程</button>','<button class="btn" data-day="4">1/14 行程</button>'))+'</div>'+actions(link('stay','逐晚住宿'),link('ginka','銀花送站'))}
 function stay(){return head('逐晚住宿','しゅくはく',badge('4 晚已訂 · 3 晚待定'))+filters('hf',['全部','已預訂','未預訂'])+'<div class="tiles">'+(config.nights.map((v,i)=>{
  let h=[H,config.second,config.matsue][v],status=h?'已預訂':'未預訂';
  if(ui.hf!=='全部'&&ui.hf!==status)return '';
- return card(head(day(i)+' – '+day(i+1),'',badge(h?status:'待確認',h?'ok':'warn'))+(h?'<h3 lang="ja">'+h.name+'</h3><small>'+h.address+'</small><p>'+(v===2?h.dates:v?h.access:h.hours)+'</p>'+actions(v===2?link('matsue','松江住宿','btn solid'):v?link('ginka','銀花接送','btn solid'):link('arrival','到達卡'),btn(h.map,'Google Maps')):'<h3>地區及住宿待確認</h3>'),'hotelnight')
+ return card(head(day(i)+' – '+day(i+1),'',badge(h?status:'待確認',h?'ok':'warn'))+(h?'<h3 lang="ja">'+h.name+'</h3><small>'+h.address+'</small><p>'+(v===2?h.dates+'<br>'+matsueStatus():v?h.access:h.hours)+'</p>'+actions(v===2?link('matsue','松江住宿','btn solid'):v?link('ginka','銀花接送','btn solid'):link('arrival','到達卡'),btn(h.map,'Google Maps')):'<h3>地區及住宿待確認</h3>'),'hotelnight')
 }).join('')||empty())+'</div>'}
 function ginka(){
  const g=config.second;
