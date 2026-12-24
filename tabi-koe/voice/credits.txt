@@ -1,0 +1,32 @@
+旅の声  |  On-device speech recognition
+
+SenseVoiceSmall by Alibaba Group / Tongyi Lab (FunAudioLLM, iic).
+https://github.com/FunAudioLLM/SenseVoice
+FunASR Model Open Source License Agreement v1.1, included in FunASR-MODEL_LICENSE.txt.
+The conversion to ONNX int8 and original vocabulary are from the k2-fsa/sherpa-onnx project.
+https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/tree/2365baeacb507f821a0c8120fcee3d484dba7a07
+Optional identical packaged model mirror by cormort, extracted in memory after user requests recognition.
+https://huggingface.co/cormort/sherpa-sensevoice/tree/3b7569e74597c49830c6d7c657d2d5d5ef035627
+
+sherpa-onnx (k2-fsa), Apache License 2.0, see sherpa-onnx-LICENSE.txt.
+https://huggingface.co/spaces/k2-fsa/web-assembly-vad-asr-sherpa-onnx-zh-zipformer-ctc/tree/9d5fc71d88ab
+The original WebAssembly is gzip compressed. Adaptations to VAD bindings and runtime loading are marked in source.
+
+Silero VAD v5.1.2, Silero Team, see Silero-LICENSE.txt.
+https://github.com/snakers4/silero-vad/tree/v5.1.2
+
+OpenCC 1.1.9, by BYVoid and contributors, Apache License 2.0, see OpenCC-LICENSE.txt.
+https://github.com/BYVoid/OpenCC/tree/ver.1.1.9
+The character table derives from STCharacters using preferred single-character forms with HK overrides.
+
+Offline machine translation for personal, non-commercial testing
+NLLB-200 distilled 600M by Meta AI / Facebook AI Research, NLLB Team (2022).
+https://huggingface.co/facebook/nllb-200-distilled-600M
+License for the model and adapted model data: Creative Commons Attribution-NonCommercial 4.0 International
+https://creativecommons.org/licenses/by-nc/4.0/
+CTranslate2 int8 conversion by JustFrederik
+https://huggingface.co/JustFrederik/nllb-200-distilled-600M-ct2-int8/tree/302d78f00e6fdb50a1064059df7c392b735e9d05
+This experimental adaptation retains a subset of the vocabulary and embedding rows for Cantonese
+and Japanese, and uses a dedicated WebAssembly runtime with greedy decoding. No endorsement implied.
+The original model is a research model. Translations may omit or invent information.
+Do not rely on it for critical decisions, certified translation, or medical or legal communications.
