@@ -241,9 +241,9 @@ const config={
     },
     {
      "id": "miyazu-transfer",
-     "time": "關西機場 15:14／15:44 開 → 京都 17:28 開 → 福知山 18:53 到、19:12 開 → 宮津 19:43 到（JST）",
+     "time": "關西機場 15:14 開 → 京都 16:34 到、17:28 開 → 福知山 18:53 到、19:12 開 → 宮津 19:43 到（JST）",
      "title": "往宮津首晚酒店",
-     "state": "時刻表參考，未訂座"
+     "state": "兩段 JR 已劃位 · 丹後リレー按時刻表"
     },
     {
      "id": "miyazu-checkin",
@@ -253,7 +253,7 @@ const config={
     }
    ],
    "name": "香港 · 關西機場 · 宮津",
-   "sub": "08:30 起飛 · JR 轉車",
+   "sub": "08:30 起飛 · 首日兩段 JR 已劃位",
    "city": [
     "香港",
     "關西機場",
@@ -604,8 +604,8 @@ const config={
    "reserve",
    "train",
    "交通",
-   "預約指定席",
-   "Kinosaki 全車指定席 · HARUKA 可用自由席",
+   "核對其餘指定席安排",
+   "1/10 HARUKA 34、城崎 13 號已劃位",
    1
   ],
   [
@@ -734,22 +734,22 @@ const config={
    [
     "15:14",
     "關西機場 · HARUKA 34",
-    "16:34 到京都，轉車 54 分鐘"
+    "16:34 到京都，轉車 54 分鐘 · 已劃位"
    ],
    [
     "15:44",
-    "或搭 HARUKA 36",
-    "關西機場開出，17:04 到京都，轉車 24 分鐘"
+    "備案 · HARUKA 36",
+    "15:44 關西機場開，17:04 到京都 · 未劃位"
    ],
    [
     "17:28",
     "京都開出 · Kinosaki 13",
-    "18:53 到福知山。全車指定席，須先劃位"
+    "18:53 到福知山 · 已劃位"
    ],
    [
     "19:12",
     "福知山開出 · 丹後リレー 5 號",
-    "轉車 19 分鐘，19:43 到宮津。設普通車自由席及指定席"
+    "轉車 19 分鐘，19:43 到宮津 · 未劃位，可坐自由席"
    ],
    [
     "19:20",
@@ -761,7 +761,7 @@ const config={
    [
     "14:44",
     "關西機場",
-    "HARUKA 32 · 手續完成先考慮"
+    "HARUKA 32 · 備案，未劃位"
    ],
    [
     "16:04",
@@ -771,7 +771,7 @@ const config={
    [
     "16:25",
     "京都",
-    "Kinosaki 11 · 先劃位"
+    "Kinosaki 11 · 備案，須先劃位"
    ],
    [
     "17:44",
@@ -1024,9 +1024,9 @@ const config={
  ],
  "railOptions": [
   "主要",
-  "早到",
-  "滿座",
-  "遲到"
+  "早到備案",
+  "快速備案",
+  "遲到備案"
  ],
  "pick": [
   [
@@ -1051,7 +1051,7 @@ const config={
   ],
   [
    "reserve",
-   "指定席預約"
+   "首日兩段 JR 已劃位"
   ],
   [
    "money",
@@ -1287,8 +1287,8 @@ function daily(){let rows=D.map((d,i)=>({d,i})).filter(({d,i})=>(ui.dd==='全部
 function itineraryMap(){let [s,k,n,x,y,v]=config.stops[ui.city];return head('路線地圖','ちず')+'<div class="expanded '+(ui.zoom?'zoom':'')+'">'+chart()+'</div><p class="muted">路線示意 · 按城市查看資料，按朱紅鐵路查看轉車方案。金茶色虛線係候選路段。鳥取可略過，松江兩晚、玉造一晚及梅田兩晚已訂。</p>'+card(head(s+' · '+k,'',badge(n,v<0?'idle':'ok'))+(v<0?'<p>呢個地點仍然係候選，未有確認日期、住宿或車票。</p>':ui.city===7?actions(link('umeda','大阪梅田住宿','btn solid'),btn(config.umeda.map,'梅田酒店地圖'),'<button class="btn" data-day="7">1/17 回程</button>'):ui.city===6?actions(link('matsue','松江住宿','btn solid'),link('kai','界 玉造'),btn(config.kai.map,'玉造酒店地圖'),'<button class="btn" data-day="2">1/12 行程</button>'):ui.city===4?actions('<button class="btn" data-day="1">1/11 前往城崎</button>','<button class="btn" data-day="2">1/12 離開</button>',link('ginka','銀花接送')):actions('<button class="btn" data-day="0">1/10 到埗</button>',ui.city===3?'<button class="btn" data-day="1">1/11 退房</button>':ui.city<2?'<button class="btn" data-day="7">1/17 回程</button>':'',link('transport','轉車方案'),ui.city===3?link('arrival','宮津酒店'):''))+btn('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(['Hong Kong International Airport','Kansai International Airport','Kyoto Station','Miyazu Station','Kinosaki Onsen','Tottori Sand Dunes',config.matsue.name+' '+config.matsue.address,'Osaka Station'][ui.city]),'Google Maps','btn pad'))}
 const railway=i=>config.legs[i].map(([t,s,m])=>'<div class="leg"><time>'+t+'</time><div><b>'+s+'</b><small>'+m+'</small></div></div>').join('');
 function transport(){let r=ui.r;return head('交通','こうつう',link('bookings','來回航班'))+actions(link('umeda','1/15 – 17 大阪梅田交通'),link('kai','1/14 松江至玉造溫泉'),link('ginka','1/11 銀花接車 15:15 / 16:15 / 17:15 待選 · 比較三個方案及 1/12 送站','textlink'))+'<p class="notice">1/17 周遊券已過期，回程去關西機場要另付車費。</p>'+filters('tr',['全部','周遊券涵蓋','需預約','另付車費'])+
- (ui.tr==='周遊券涵蓋'?card(head(P.title,'',badge('未取票','warn'))+'<p>'+P.valid+' · '+P.quantity+'</p><p>'+P.scope+'</p><p>'+P.collect+'</p>'+actions(src(7),src(8),src(9))):ui.tr==='需預約'?card(head('指定席安排','',badge('未訂座','warn'))+line('train','關西機場 → 京都','HARUKA 可坐普通車自由席，毋須預約。')+line('train','京都 → 福知山','16:25、17:28、18:28 的 Kinosaki 須劃位。')+line('train','滿座備案','17:39 快速及 20:06 大江山快速，普通座毋須預約。')+actions(link('arrival','四個轉車方案'),src(15),src(18),src(16))):ui.tr==='另付車費'?card(head('其他交通')+line('train','1/17 回程機場交通','由大阪梅田出發，路線待定，另購車票。')+line('map','南海電鐵、地鐵、巴士及的士','不在本次周遊券涵蓋範圍。往難波可另查南海 Rapi:t 或機場急行。')+src(1)):'<div class="cols"><div class="stack">'+card(head('1/10 · 京都轉車','',badge('未訂座','warn'))+'<p>13:05 關西機場 T1。入境、行李同取票預留 90–120 分鐘或以上。HARUKA 普通車有自由席。到京都轉車預留至少 20 分鐘。</p>'+filters('r',config.railOptions.map((s,i)=>s))+railway(r)+'<small>日本時間 · 已公布時刻表，未核實當日運行。21:13 未必係尾班車。</small><p>'+H.walk+'</p>'+actions(link('arrival','宮津到達卡'),src(13),src(14),src(19)))+'</div><div class="stack">'+card(head('JR Pass','',badge('未取票','warn'))+'<h3>'+P.title+'</h3><p>'+P.valid+' · '+P.quantity+'</p><p>'+P.scope+'</p><p>'+P.collect+'</p>'+actions(src(7),src(8),src(9)))+card(head('指定席預約')+'<p>HARUKA 可坐普通車自由席，毋須預約。Kinosaki 全車指定席。17:28 滿座可查 17:39 快速，普通座毋須預約。</p>'+actions(src(15),src(18),src(16)))+'</div></div>')}
-function arrival(printing=false){return head('宮津到達卡','みやづ')+'<div class="cols">'+card('<p lang="ja">このホテルまでお願いします。</p><h3 lang="ja">'+H.jp+'</h3><p>'+H.address+'</p>'+'<p>'+H.hours+'</p><p>'+H.walk+'</p>'+actions(btn(H.map,'步行導航','btn solid'),link('transport','車程'),link('backup','離線備份')))+card(head('首晚住宿','宮津')+'<p>'+H.name+'</p>'+src(10))+'</div>'+(printing?'':card(head('1/10 · 前往宮津','',badge('未訂座','warn'))+'<p>13:05 關西機場 T1 到埗，預留 90–120 分鐘或以上入境、取行李同領取周遊券，再乘 HARUKA 去京都，普通車可用自由席。</p>'+filters('r',config.railOptions)+railway(ui.r)+'<small>日本時間 · 公布時刻表，未確認當日運行及座位。遲到可先買晚餐，酒店內無餐廳。</small>','pad'))}
+ (ui.tr==='周遊券涵蓋'?card(head(P.title,'',badge('未取票','warn'))+'<p>'+P.valid+' · '+P.quantity+'</p><p>'+P.scope+'</p><p>'+P.collect+'</p>'+actions(src(7),src(8),src(9))):ui.tr==='需預約'?card(head('指定席安排','',badge('兩段 JR 已劃位','ok'))+line('train','關西機場 → 京都','HARUKA 34 15:14 → 16:34 · 已劃位')+line('train','京都 → 福知山','城崎 13 號 17:28 → 18:53 · 已劃位')+line('train','快速備案','17:39 快速及 20:06 大江山快速，普通座毋須預約。')+actions(link('arrival','四個轉車方案'),src(15),src(18),src(16))):ui.tr==='另付車費'?card(head('其他交通')+line('train','1/17 回程機場交通','由大阪梅田出發，路線待定，另購車票。')+line('map','南海電鐵、地鐵、巴士及的士','不在本次周遊券涵蓋範圍。往難波可另查南海 Rapi:t 或機場急行。')+src(1)):'<div class="cols"><div class="stack">'+card(head('1/10 · 京都轉車','',badge('兩段 JR 已劃位','ok'))+'<p>13:05 關西機場 T1。入境、行李同取票預留 90–120 分鐘或以上。15:14 HARUKA 34 已劃位，到京都有 54 分鐘轉車。</p>'+filters('r',config.railOptions.map((s,i)=>s))+railway(r)+'<small>日本時間 · 已公布時刻表，未核實當日運行。21:13 未必係尾班車。</small><p>'+H.walk+'</p>'+actions(link('arrival','宮津到達卡'),src(13),src(14),src(19)))+'</div><div class="stack">'+card(head('JR Pass','',badge('未取票','warn'))+'<h3>'+P.title+'</h3><p>'+P.valid+' · '+P.quantity+'</p><p>'+P.scope+'</p><p>'+P.collect+'</p>'+actions(src(7),src(8),src(9)))+card(head('指定席預約')+'<p>HARUKA 34 同城崎 13 號已劃位。另有京都 17:39 快速備案。</p>'+actions(src(15),src(18),src(16)))+'</div></div>')}
+function arrival(printing=false){return head('宮津到達卡','みやづ')+'<div class="cols">'+card('<p lang="ja">このホテルまでお願いします。</p><h3 lang="ja">'+H.jp+'</h3><p>'+H.address+'</p>'+'<p>'+H.hours+'</p><p>'+H.walk+'</p>'+actions(btn(H.map,'步行導航','btn solid'),link('transport','車程'),link('backup','離線備份')))+card(head('首晚住宿','宮津')+'<p>'+H.name+'</p>'+src(10))+'</div>'+(printing?'':card(head('1/10 · 前往宮津','',badge('兩段 JR 已劃位','ok'))+'<p>13:05 關西機場 T1 到埗，預留 90–120 分鐘或以上入境、取行李同領取周遊券，再搭已劃位嘅 15:14 HARUKA 34。</p>'+filters('r',config.railOptions)+railway(ui.r)+'<small>日本時間 · 福知山 19:12 接駁及備案按公布時刻表。遲到可先買晚餐，酒店內無餐廳。</small>','pad'))}
 function kai(){
  const h=config.kai
  return head('玉造溫泉','たまつくり',badge(h.dates,'ok'))+'<div class="cols">'+card('<h3 lang="ja">'+h.jp+'</h3><small>'+h.en+'</small><p lang="ja">'+h.address+'</p><p>'+h.access+'</p><small>'+h.ride+'</small>'+actions(btn(h.map,'酒店地圖','btn solid'),src(21)))+
@@ -1364,7 +1364,7 @@ document.addEventListener('change',async e=>{
  if(b.id==='import'){try{let f=b.files[0];if(!f||f.size>1000000)throw Error();let j=JSON.parse(await f.text());if(j.trip_id!==config.trip_id||j.schema!==1)throw Error();restore(j.state);save();$('#result').textContent='已匯入個人紀錄'}catch{$('#result').textContent='請選擇呢個旅程嘅有效 JSON 備份。'}b.value=''}
 });
 const sheet=(a,b)=>'<section class="sheet">'+head(a)+b+'</section>';
-function printView(){return sheet(config.tripName+' ｜ 準備清單',card(tasks().map(t=>tick(t,t[3])).join('')))+sheet('1/10 ｜ 日本時間 · 時刻表參考，未確認運行或座位',chart()+'<div class="pair">'+config.railOptions.map((k,i)=>card(head(k)+railway(i))).join('')+'</div><p>HARUKA 可坐普通車自由席。'+P.scope+'</p>')+sheet('到達卡及機票',arrival(true)+bookings())+sheet('1/11 – 12 ｜ 銀花接送',ginka())+sheet('1/12 – 14 ｜ 松江住宿',matsue())+sheet('1/13 ｜ 松江建議行程',excursion())+sheet('1/14 – 15 ｜ 玉造溫泉',kai())+sheet('1/15 – 17 ｜ 大阪梅田',umeda())+sheet('每日行程',D.map((d,i)=>line('calendar',day(i)+'　'+d.name,d.sub)).join('')+card('<h3>JR Pass · 1/10–16</h3><p>'+P.collect+'</p><p>1/17 機場交通另計。</p>'))+sheet('旅程開支',expensePanel())+sheet('預算及緊急求助','<div class="pair">'+card(summary('HKD'))+card(summary('JPY'))+'</div>'+card(phone))}
+function printView(){return sheet(config.tripName+' ｜ 準備清單',card(tasks().map(t=>tick(t,t[3])).join('')))+sheet('1/10 ｜ 日本時間 · 兩段 JR 已劃位',chart()+'<div class="pair">'+config.railOptions.map((k,i)=>card(head(k)+railway(i))).join('')+'</div><p>其他班次為未劃位備案。'+P.scope+'</p>')+sheet('到達卡及機票',arrival(true)+bookings())+sheet('1/11 – 12 ｜ 銀花接送',ginka())+sheet('1/12 – 14 ｜ 松江住宿',matsue())+sheet('1/13 ｜ 松江建議行程',excursion())+sheet('1/14 – 15 ｜ 玉造溫泉',kai())+sheet('1/15 – 17 ｜ 大阪梅田',umeda())+sheet('每日行程',D.map((d,i)=>line('calendar',day(i)+'　'+d.name,d.sub)).join('')+card('<h3>JR Pass · 1/10–16</h3><p>'+P.collect+'</p><p>1/17 機場交通另計。</p>'))+sheet('旅程開支',expensePanel())+sheet('預算及緊急求助','<div class="pair">'+card(summary('HKD'))+card(summary('JPY'))+'</div>'+card(phone))}
 const clean='<!doctype html>'+document.documentElement.outerHTML;
 window.onbeforeprint=()=>$('.print').innerHTML=printView();
 window.onhashchange=()=>{render();scrollTo(0,0)};render();setInterval(()=>$('#count').textContent=count(),60000)
