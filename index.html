@@ -629,8 +629,8 @@ const config={
    "insurance",
    "shield",
    "證件",
-   "確認旅遊保險",
-   "補齊緊急聯絡資料",
+   "出發前核對旅遊保險",
+   "核對保障日期及受保人，儲存離線保單同緊急聯絡資料",
    1
   ],
   [
@@ -1334,7 +1334,7 @@ function more(){return head('更多','そのほか')+'<div class="actions">'+[..
 const phone=line('help','救護及消防','日本境內',btn('tel:119','119'))+line('shield','警察','日本境內',btn('tel:110','110'))+line('help','JNTO','24 小時',btn('tel:+815038162787','+81 50-3816-2787'))+line('help','香港入境處','境外求助',btn('tel:+8521868','+852 1868'));
 function backup(){return head('離線及備份')+'<div class="cols">'+card(head('行程檔案')+'<p>圖片及行程已內嵌。iPhone「檔案」預覽未必執行互動功能，建議另存 PDF。</p>'+actions('<button class="btn solid" id="offline">下載 HTML</button>','<button class="btn" id="print">列印／另存 PDF</button>'))+card(head('個人紀錄')+'<p>清單、筆記、預算及匯率只存喺呢部裝置，唔會同步畀其他人。匯入會覆蓋相同項目，請先匯出備份。</p>'+actions('<button id="export" class="btn">匯出 JSON</button>','<button id="read" class="btn">匯入 JSON</button><input hidden id="import" type="file" accept=".json,application/json">')+'<p id="result" role="status"></p>')+'</div>'}
 function dailyWeather(){return head('八日天氣','てんき')+card('<div class="forecast">'+config.weather.map((w,i)=>'<div>'+day(i)+ico(w?.icon||'cloud')+'<small>'+(w?w.high+'° / '+w.low+'°':'高低溫待更新')+'</small></div>').join('')+'</div><p>'+config.weatherInfo+'</p><p>落雨優先安排同區室內活動。遇停駛先留喺安全地方，再查當日班次。</p>'+src(3))}
-const pages={umeda,kai,matsue,ginka,overview:home,daily,stay,transport,packing,map:itineraryMap,arrival,bookings,more,budget,backup,weather:dailyWeather,ideas:dailyWeather,emergency:()=>card(head('緊急求助')+phone+'<p>遺失證件先報警，保留紀錄，再聯絡入境處。失卡經銀行官方渠道停卡。保險資料待補。</p>'+src(5)),sources:()=>card(head('官方資料來源')+'<div class="refs">'+config.sources.map((x,i)=>src(i)).join('')+'</div>')};
+const pages={umeda,kai,matsue,ginka,overview:home,daily,stay,transport,packing,map:itineraryMap,arrival,bookings,more,budget,backup,weather:dailyWeather,ideas:dailyWeather,emergency:()=>card(head('緊急求助')+phone+'<p>遺失證件先報警，保留紀錄，再聯絡入境處。失卡經銀行官方渠道停卡。</p>'+src(5)),sources:()=>card(head('官方資料來源')+'<div class="refs">'+config.sources.map((x,i)=>src(i)).join('')+'</div>')};
 let current='overview';
 function render(){let id=location.hash.slice(1);current=Object.hasOwn(pages,id)?id:'overview';chrome(current);$('#view').innerHTML=pages[current]();if(blocked)$('.alert').textContent='未能讀取本機資料，請先匯出備份。'}
 function go(id){if(current!==id)location.hash=id;else render()}
