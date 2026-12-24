@@ -79,7 +79,7 @@ const config={
    "id": "umeda",
    "item": "大阪梅田 · 兩晚",
    "icon": "hotel",
-   "who": "付款人待確認",
+   "who": "你",
    "currency": "HKD",
    "amount": 2352.89
   }
@@ -1158,7 +1158,7 @@ const config={
   "tax": "不包餐。住宿稅到店另付，金額待酒店確認。",
   "paid": 2352.89,
   "settled": 2363.54,
-  "payer": null,
+  "payer": "你",
   "map": "https://www.google.com/maps/search/?api=1&query=%E3%83%B4%E3%82%A3%E3%83%A9%E3%83%95%E3%82%A9%E3%83%B3%E3%83%86%E3%83%BC%E3%83%8C%20%E3%82%B0%E3%83%A9%E3%83%B3%E3%83%89%20%E5%A4%A7%E9%98%AA%E6%A2%85%E7%94%B0%20%E3%80%92530-0057%20%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E6%9B%BD%E6%A0%B9%E5%B4%8E2-15-9",
   "source": 32
  }
@@ -1261,7 +1261,7 @@ function paidBy(){
  const list=paidRows();
  return [...new Set(list.map(x=>x.who))].map(w=>{
  const mine=list.filter(x=>x.who===w);
- return '<div class="paid-by">'+badge(w,w==='付款人待確認'?'warn':'ok')+'<span>已付 '+mine.length+' 筆</span></div>'
+ return '<div class="paid-by">'+badge(w,'ok')+'<span>'+['HKD','JPY'].filter(c=>mine.some(x=>x.currency===c)).map(c=>amt(paidTotal(c,mine),c)).join(' · ')+'</span></div>'
  }).join('')
 }
 function miniMoney(){return card(head('實付總額','',link('budget','明細與預算','textlink'))+paidSummary()+paidBy(),'money')}
@@ -1272,8 +1272,8 @@ function matsueStatus(){
 }
 function expensePanel(){
  let pending=config.expenses.filter(x=>x.amount==null);
- return '<div class="cols expenses">'+card(head('實付總額','',badge(paidRows().length+' 筆已付','ok'))+paidSummary()+paidBy()+'<small class="pad">旅伴已付 HK$10,659.16 及 ¥36,000。梅田按收據實付計一次，付款人待確認。訂單結清總值 HK$13,022.70 及 ¥36,000，與實付總額分開顯示。</small>')+
- card(head('逐筆開支')+paidRows().map(x=>line(x.icon,x.item,x.id==='umeda'?'付款人待確認 · 收據實付':x.who+' 已付','<b>'+amt(x.amount,x.currency)+'</b>')).join('')+
+ return '<div class="cols expenses">'+card(head('實付總額','',badge(paidRows().length+' 筆已付','ok'))+paidSummary()+paidBy()+'<small class="pad">你負責梅田兩晚，按收據實付計一次。訂單結清總值 HK$13,022.70 及 ¥36,000，與實付總額分開顯示。</small>')+
+ card(head('逐筆開支')+paidRows().map(x=>line(x.icon,x.item,x.id==='umeda'?x.who+'負責 · 收據實付':x.who+' 已付','<b>'+amt(x.amount,x.currency)+'</b>')).join('')+
  pending.map(x=>x.id==='matsue'?line(x.icon,x.item,matsueStatus(),badge('未計入實付','warn')):line(x.icon,x.item,x.who+' 負責 · 未計入實付',badge('待核實','warn'))).join(''))+'</div>'
 }
 const field=(k,l,v)=>'<label class="field">'+l+'<input type="number" inputmode="decimal" min="0" step="any" placeholder="待填" data-num="'+k+'" value="'+esc(v??'')+'"></label>';
@@ -1316,7 +1316,7 @@ function jan11Compare(){
 }
 function umeda(){
  const h=config.umeda;
- return head('大阪梅田','うめだ',badge(h.dates,'ok'))+'<div class="cols">'+card(head(h.name)+'<small>'+h.en+'</small><p lang="ja">'+h.jp+'<br>'+h.address+'</p><b>'+h.hours+'</b><p>'+h.access+'</p>'+actions(btn(h.map,'酒店地圖','btn solid'),src(h.source),src(h.source+1)))+card(head('兩晚住宿','',badge('已結清','ok'))+'<p>'+h.tax+'</p><h3>收據實付 '+amt(h.paid,'HKD')+'</h3><p>訂單結清總值 '+amt(h.settled,'HKD')+'。同一筆住宿，實付總額只計收據金額。</p><small>付款人待確認</small>'+actions(link('budget','開支明細')))+'</div><p class="notice">1/15 玉造至梅田交通待定。1/17 周遊券已過期，梅田去關西機場要另付車費。行李寄存及出發時間待確認。</p>'+actions(link('stay','逐晚住宿'),link('transport','交通'),'<button class="btn" data-day="7">1/17 回程</button>')
+ return head('大阪梅田','うめだ',badge(h.dates,'ok'))+'<div class="cols">'+card(head(h.name)+'<small>'+h.en+'</small><p lang="ja">'+h.jp+'<br>'+h.address+'</p><b>'+h.hours+'</b><p>'+h.access+'</p>'+actions(btn(h.map,'酒店地圖','btn solid'),src(h.source),src(h.source+1)))+card(head('兩晚住宿','',badge('已結清','ok'))+'<p>'+h.tax+'</p><h3>收據實付 '+amt(h.paid,'HKD')+'</h3><p>訂單結清總值 '+amt(h.settled,'HKD')+'。同一筆住宿，實付總額只計收據金額。</p><small>'+h.payer+'負責</small>'+actions(link('budget','開支明細')))+'</div><p class="notice">1/15 玉造至梅田交通待定。1/17 周遊券已過期，梅田去關西機場要另付車費。行李寄存及出發時間待確認。</p>'+actions(link('stay','逐晚住宿'),link('transport','交通'),'<button class="btn" data-day="7">1/17 回程</button>')
 }
 function ginka(){return jan11Compare()+ginkaHotel()}
 function ginkaHotel(){
