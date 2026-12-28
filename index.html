@@ -265,6 +265,18 @@ const config={
   [
    "魚鮮水産 Shamine 鳥取店",
    "https://www.shamine.jp/tottori/shop/detail.php?id=646"
+  ],
+  [
+   "去程巴士時刻",
+   "https://bus.ichibata.co.jp/media/onsen-tamayu-time.pdf"
+  ],
+  [
+   "回程巴士時刻",
+   "https://bus.ichibata.co.jp/media/tamayu-onsen-time.pdf"
+  ],
+  [
+   "一畑巴士車資",
+   "https://bus.ichibata.co.jp/media/tamatsukuri-fee.pdf"
   ]
  ],
  "days": [
@@ -400,6 +412,12 @@ const config={
      "state": "已劃位"
     },
     {
+     "id": "matsue-evening",
+     "title": "松江市內晚餐及入住安頓",
+     "time": "19:16 到松江後",
+     "state": "餐廳待選"
+    },
+    {
      "id": "matsue-in",
      "title": "入住御宿 野乃松江",
      "time": "1/12",
@@ -407,7 +425,7 @@ const config={
     }
    ],
    "name": "城崎溫泉 → 鳥取 → 松江",
-   "sub": "濱風 1 號已劃位 · 鳥取半日遊 · 17:44 往松江已劃位",
+   "sub": "鳥取半日遊 · 19:16 到松江 · 晚餐及入住",
    "city": [
     "城崎溫泉",
     "鳥取",
@@ -416,7 +434,8 @@ const config={
    "categories": [
     "交通",
     "住宿",
-    "景點"
+    "景點",
+    "餐廳"
    ],
    "photo": "forest"
   },
@@ -424,22 +443,10 @@ const config={
    "date": "2027-01-13",
    "items": [
     {
-     "id": "d13-plan",
-     "title": "松江城",
-     "time": "上午建議",
-     "state": "未購票"
-    },
-    {
-     "id": "horikawa",
-     "title": "大手前廣場乘堀川遊覽船",
-     "time": "冬季 09:00–16:00 JST · 約 50 分鐘",
-     "state": "現場購票，視當日運航"
-    },
-    {
-     "id": "museum-rain",
-     "title": "島根縣立美術館",
-     "time": "雨天或停航備案",
-     "state": "1/13 起展出《洛中洛外圖屏風》"
+     "id": "izumo-day-trip",
+     "title": "出雲即日遊",
+     "time": "日間 · 時段待定",
+     "state": "景點及來回交通待選 · 未預訂"
     },
     {
      "id": "matsue-night",
@@ -448,12 +455,14 @@ const config={
      "state": "已預訂"
     }
    ],
-   "name": "松江城 · 堀川遊覽船",
-   "sub": "建議行程 · 續住御宿 野乃松江",
+   "name": "出雲即日遊",
+   "sub": "出雲景點及交通待選 · 夜晚返松江續住",
    "city": [
-    "松江"
+    "松江",
+    "出雲"
    ],
    "categories": [
+    "交通",
     "住宿",
     "景點"
    ],
@@ -469,10 +478,22 @@ const config={
      "state": "前往玉造溫泉"
     },
     {
+     "id": "matsue-extra-stops",
+     "title": "松江市內觀光",
+     "time": "前往玉造溫泉前 · 時段待定",
+     "state": "景點待選 · 松江城、堀川遊覽船或美術館"
+    },
+    {
      "id": "d14-plan",
-     "title": "松江站 → 玉造溫泉站 → 界 玉造",
-     "time": "JR 約 25 分鐘 · 巴士或的士約 10 分鐘",
-     "state": "未訂車"
+     "title": "巴士 62 · 松江 → 姫神広場 → 界 玉造",
+     "time": "市中心 13:44 或 14:44 開 · JST",
+     "state": "候選班次 · 視觀光進度"
+    },
+    {
+     "id": "tamatsukuri-evening",
+     "title": "玉造溫泉附近活動",
+     "time": "到玉造溫泉後 · 時間自定",
+     "state": "附近逗留 · 景點待選"
     },
     {
      "id": "kai-in",
@@ -481,15 +502,16 @@ const config={
      "state": "已預訂"
     }
    ],
-   "name": "松江 → 玉造溫泉",
-   "sub": "界 玉造 · 住一晚",
+   "name": "松江觀光 → 玉造溫泉",
+   "sub": "先遊松江市，再去玉造溫泉 · 界 玉造已訂",
    "city": [
     "松江",
     "玉造溫泉"
    ],
    "categories": [
     "住宿",
-    "交通"
+    "交通",
+    "景點"
    ],
    "photo": "forest"
   },
@@ -1153,9 +1175,29 @@ const config={
   "feature": "官網列明全館客房設露天浴池。"
  },
  "boat": {
-  "plan": "先遊松江城，再去大手前廣場乘堀川遊覽船。冬季暖桌船約 50 分鐘，公佈時段 09:00–16:00，視乎天氣及當日運航。",
+  "plan": "先喺松江市內觀光，出發前再揀想去嘅景點。堀川冬季暖桌船約 50 分鐘，09:00–16:00 為公布時段，先查當日運航及轉場時間。",
   "pass": "現場購票時兩人各自出示有效 JR West 周遊券及護照。未購票。",
-  "rain": "落雨或停航可改去島根縣立美術館。館方公布 1/13 起展出《洛中洛外圖屏風》。"
+  "rain": "下雨或停航可考慮島根縣立美術館。館方公布 1/13 起展出《洛中洛外圖屏風》，出發前再查開館安排。",
+  "options": [
+   {
+    "id": "d13-plan",
+    "title": "松江城",
+    "time": "松江市內觀光 · 轉場前",
+    "state": "候選 · 未購票"
+   },
+   {
+    "id": "horikawa",
+    "title": "大手前廣場乘堀川遊覽船",
+    "time": "松江市內觀光 · 轉場前",
+    "state": "候選 · 未購票"
+   },
+   {
+    "id": "museum-rain",
+    "title": "島根縣立美術館",
+    "time": "松江市內觀光 · 轉場前",
+    "state": "候選 · 未購票"
+   }
+  ]
  },
  "jan11": {
   "status": "待選 · 未預約",
@@ -1322,6 +1364,39 @@ const config={
     "砂丘會館 16:20 → 鳥取站 16:42，距 17:44 已劃位列車有 62 分鐘。"
    ]
   ]
+ },
+ "tamatsukuriTransit": {
+  "outbound": [
+   [
+    "大橋北詰・カラコロ口東 13:44／JR 松江駅⑤ 13:50",
+    "姫神広場 14:17"
+   ],
+   [
+    "大橋北詰・カラコロ口東 14:44／JR 松江駅⑤ 14:50",
+    "姫神広場 15:17"
+   ]
+  ],
+  "inbound": [
+   [
+    "玉造温泉（巴士總站） 11:00",
+    "JR 松江駅③ 11:30／大橋北詰・カラコロ口東 11:35"
+   ],
+   [
+    "玉造温泉（巴士總站） 12:35",
+    "JR 松江駅③ 13:05／大橋北詰・カラコロ口東 13:10"
+   ]
+  ],
+  "walk": "姫神広場落車，行約 3–5 分鐘（約 250 米）到界 玉造。",
+  "walkMap": "https://www.google.com/maps/dir/?api=1&origin=%E5%A7%AB%E7%A5%9E%E5%BA%83%E5%A0%B4%20%E6%9D%BE%E6%B1%9F%E5%B8%82&destination=%E7%95%8C%20%E7%8E%89%E9%80%A0%20%E5%B3%B6%E6%A0%B9%E7%9C%8C%E6%9D%BE%E6%B1%9F%E5%B8%82%E7%8E%89%E6%B9%AF%E7%94%BA%E7%8E%89%E9%80%A01237&travelmode=walking",
+  "fare": "大人單程車資：由 JR 松江站 ¥590，市中心大橋北詰 ¥630。列出嘅回程亦同價。未計入已付開支。",
+  "returnNote": "呢兩班喺玉造温泉巴士總站上車。姫神広場無呢兩班回程車。搭 11:00 要提早退房同預留行去總站嘅時間。",
+  "station": "如果 1/15 喺 JR 玉造温泉駅搭八雲（Yakumo）繼續去大阪，由酒店直接搭的士去 JR 站約 5–10 分鐘，可事先向櫃檯問車。的士同八雲車位仍待確認。",
+  "note": "日本時間 JST。班次按一畑巴士公布時刻表，出發前再查當日班次同營運。",
+  "sources": [
+   45,
+   46,
+   47
+  ]
  }
 };
 const KEY='osaka-2027-01-shared-v1',D=config.days,H=config.hotel,P=config.pass;
@@ -1444,7 +1519,7 @@ function budget(){let c=ui.cc;return head('旅程開支','ししゅつ')+expense
 function empty(){return '<div class="empty">暫時冇符合嘅資料。<br><button class="btn pad" data-reset>清除篩選</button></div>'}
 function home(){return '<div class="board">'+hero()+flightBox()+ticket()+miniDays()+miniMoney()+weather()+todo()+chart()+'</div>'}
 function eventList(i){return D[i].items.map(x=>tick([x.id,'calendar','',x.title,x.time+' · '+x.state])).join('')}
-function daily(){let rows=D.map((d,i)=>({d,i})).filter(({d,i})=>(ui.dd==='全部'||ui.dd===day(i))&&(ui.dc==='全部'||d.city.includes(ui.dc))&&(ui.df==='全部'||d.categories.includes(ui.df)));return head('每日行程','にってい',badge(rows.length+' 日'))+card(filters('dd',['全部',...D.map((_,i)=>day(i))])+filters('dc',['全部','香港','關西機場','京都','宮津','天橋立','豐岡','城崎溫泉','鳥取','松江','玉造溫泉','大阪','梅田'])+filters('df',['全部','交通','住宿','餐廳','景點','航班']))+'<div class="stack pad">'+(rows.map(({d,i})=>'<details class="card tday" '+(ui.dd===day(i)?'open':'')+'><summary class="summary">'+date(i)+'<div class="grow"><h3>'+d.name+'</h3><small>'+d.sub+'</small></div>'+photo(d.photo)+'</summary><div class="content full">'+eventList(i)+(i===1?'<details><summary class="summary">比較三個接車方案</summary>'+jan11Compare()+'</details>':'')+'<p>'+[i===0?'宮津 · 已預訂首晚':i===1?'城崎溫泉 · 銀花，須提前預約接車':i===2?'先遊鳥取，再搭傍晚列車往松江。':i===3?'續住御宿 野乃松江。':i===4?'玉造溫泉住宿已訂，車程未計等候時間。':i===5?'轉往大阪梅田，交通及抵達時間待確認。':i===6?'續住梅田，不包餐。今日係 JR Pass 最後一日。':i===7?'回港 · JR Pass 已過期':'住宿、交通及活動待確認']+'</p>'+actions(i===0?link('arrival','日文到達卡'):i===1?link('ginka','比較三個方案及銀花接送'):i===2?link('ginka','銀花接送'):link('stay','住宿'),i>=2&&i<=4?link('matsue','松江住宿'):'',i===2?link('tottori','鳥取半日遊'):'',i===4||i===5?link('kai','界 玉造'):'',i>=5?link('umeda','梅田入住及交通'):'',link('transport','交通'),link('weather','天氣'))+(i===3?excursion():'')+'<label class="field pad">當日筆記<textarea data-note="'+i+'" maxlength="20000" placeholder="只存喺呢個瀏覽器，請勿輸入敏感資料。">'+esc(state.notes[d.date])+'</textarea></label></div></details>').join('')||empty())+'</div>'}
+function daily(){let rows=D.map((d,i)=>({d,i})).filter(({d,i})=>(ui.dd==='全部'||ui.dd===day(i))&&(ui.dc==='全部'||d.city.includes(ui.dc))&&(ui.df==='全部'||d.categories.includes(ui.df)));return head('每日行程','にってい',badge(rows.length+' 日'))+card(filters('dd',['全部',...D.map((_,i)=>day(i))])+filters('dc',['全部','香港','關西機場','京都','宮津','天橋立','豐岡','城崎溫泉','鳥取','松江','出雲','玉造溫泉','大阪','梅田'])+filters('df',['全部','交通','住宿','餐廳','景點','航班']))+'<div class="stack pad">'+(rows.map(({d,i})=>'<details class="card tday" '+(ui.dd===day(i)?'open':'')+'><summary class="summary">'+date(i)+'<div class="grow"><h3>'+d.name+'</h3><small>'+d.sub+'</small></div>'+photo(d.photo)+'</summary><div class="content full">'+eventList(i)+(i===1?'<details><summary class="summary">比較三個接車方案</summary>'+jan11Compare()+'</details>':'')+'<p>'+[i===0?'宮津 · 已預訂首晚':i===1?'城崎溫泉 · 銀花，須提前預約接車':i===2?'先遊鳥取，19:16 到松江後預留晚餐同入住安頓。':i===3?'即日來回出雲，夜晚返御宿 野乃松江。':i===4?'先遊松江市內，再往玉造溫泉。松江景點及時段待選。':i===5?'轉往大阪梅田，交通及抵達時間待確認。':i===6?'續住梅田，不包餐。今日係 JR Pass 最後一日。':i===7?'回港 · JR Pass 已過期':'住宿、交通及活動待確認']+'</p>'+actions(i===0?link('arrival','日文到達卡'):i===1?link('ginka','比較三個方案及銀花接送'):i===2?link('ginka','銀花接送'):link('stay','住宿'),i>=2&&i<=4?link('matsue','松江住宿'):'',i===2?link('tottori','鳥取半日遊'):'',i===4||i===5?link('kai','界 玉造 · 巴士同接駁'):'',i>=5?link('umeda','梅田入住及交通'):'',link('transport','交通'),link('weather','天氣'))+(i===4?'<details class="pad"><summary class="summary">查看松江市內候選景點</summary>'+excursion()+'</details>':'')+'<label class="field pad">當日筆記<textarea data-note="'+i+'" maxlength="20000" placeholder="只存喺呢個瀏覽器，請勿輸入敏感資料。">'+esc(state.notes[d.date])+'</textarea></label></div></details>').join('')||empty())+'</div>'}
 function itineraryMap(){let [s,k,n,x,y,v]=config.stops[ui.city];return head('路線地圖','ちず')+'<div class="expanded '+(ui.zoom?'zoom':'')+'">'+chart()+'</div><p class="muted">路線示意 · 按城市查看資料，按朱紅鐵路查看轉車方案。金茶色虛線係候選路段。1/12 遊鳥取，傍晚 17:44 往松江已劃位。</p>'+card(head(s+' · '+k,'',badge(n,v<0?'idle':'ok'))+(v<0?'<p>呢個地點仍然係候選，未有確認日期、住宿或車票。</p>':ui.city===7?actions(link('umeda','大阪梅田住宿','btn solid'),btn(config.umeda.map,'梅田酒店地圖'),'<button class="btn" data-day="7">1/17 回程</button>'):ui.city===5?actions(link('tottori','1/12 鳥取半日遊','btn solid'),'<button class="btn" data-day="2">1/12 行程</button>'):ui.city===6?actions(link('matsue','松江住宿','btn solid'),link('kai','界 玉造'),btn(config.kai.map,'玉造酒店地圖'),'<button class="btn" data-day="2">1/12 行程</button>'):ui.city===4?actions('<button class="btn" data-day="1">1/11 前往城崎</button>','<button class="btn" data-day="2">1/12 離開</button>',link('ginka','銀花接送')):actions('<button class="btn" data-day="0">1/10 到埗</button>',ui.city===3?'<button class="btn" data-day="1">1/11 退房</button>':ui.city<2?'<button class="btn" data-day="7">1/17 回程</button>':'',link('transport','轉車方案'),ui.city===3?link('arrival','宮津酒店'):''))+btn('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(['Hong Kong International Airport','Kansai International Airport','Kyoto Station','Miyazu Station','Kinosaki Onsen','Tottori Station',config.matsue.name+' '+config.matsue.address,'Osaka Station'][ui.city]),'Google Maps','btn pad'))}
 const railway=i=>config.legs[i].map(([t,s,m])=>'<div class="leg"><time>'+t+'</time><div><b>'+s+'</b><small>'+m+'</small></div></div>').join('');
 function transport(){let r=ui.r;return head('交通','こうつう',link('bookings','來回航班'))+actions(link('umeda','1/15 – 17 大阪梅田交通'),link('kai','1/14 松江至玉造溫泉'),link('tottori','1/12 鳥取半日遊'),link('matsue','1/12 濱風 1 號及傍晚接駁','textlink'),link('ginka','1/11 銀花接車 15:15 / 16:15 / 17:15 待選 · 比較三個方案及 1/12 送站','textlink'))+'<p class="notice">1/17 周遊券已過期，回程去關西機場要另付車費。</p>'+filters('tr',['全部','周遊券涵蓋','需預約','另付車費'])+
@@ -1452,12 +1527,24 @@ function transport(){let r=ui.r;return head('交通','こうつう',link('bookin
 function arrival(printing=false){return head('宮津到達卡','みやづ')+'<div class="cols">'+card('<p lang="ja">このホテルまでお願いします。</p><h3 lang="ja">'+H.jp+'</h3><p>'+H.address+'</p>'+'<p>'+H.hours+'</p><p>'+H.walk+'</p>'+actions(btn(H.map,'步行導航','btn solid'),link('transport','車程'),link('backup','離線備份')))+card(head('首晚住宿','宮津')+'<p>'+H.name+'</p>'+src(10))+'</div>'+(printing?'':card(head('1/10 · 前往宮津','',badge('兩段 JR 已劃位','ok'))+'<p>13:05 關西機場 T1 到埗，預留 90–120 分鐘或以上入境、取行李同領取周遊券，再搭已劃位嘅 15:14 HARUKA 34。</p>'+filters('r',config.railOptions)+railway(ui.r)+'<small>日本時間 · 福知山 19:12 接駁及備案按公布時刻表。遲到可先買晚餐，酒店內無餐廳。</small>','pad'))}
 function kai(){
  const h=config.kai
- return head('玉造溫泉','たまつくり',badge(h.dates,'ok'))+'<div class="cols">'+card('<h3 lang="ja">'+h.jp+'</h3><small>'+h.en+'</small><p lang="ja">'+h.address+'</p><p>'+h.access+'</p><small>'+h.ride+'</small>'+actions(btn(h.map,'酒店地圖','btn solid'),src(21)))+
+ return head('玉造溫泉','たまつくり',badge(h.dates,'ok'))+'<p class="notice">1/14 先喺松江市內觀光，景點及時間待選，再轉去界 玉造同喺玉造溫泉附近逗留。</p><div class="cols">'+card('<h3 lang="ja">'+h.jp+'</h3><small>'+h.en+'</small><p lang="ja">'+h.address+'</p><p>'+h.access+'</p><small>'+h.ride+'</small>'+actions(btn(h.map,'酒店地圖','btn solid'),src(21)))+
  card(head('界 玉造','',badge('已預訂','ok'))+'<p>1/14 從松江前往玉造溫泉，1/15 退房。之後往大阪梅田住兩晚。</p>'+'<small>'+h.feature+'</small>'+actions(src(22),'<button class="btn" data-day="4">1/14 行程</button>','<button class="btn" data-day="5">1/15 行程</button>'))+'</div>'+
  
- actions(link('stay','逐晚住宿'),link('matsue','松江退房'))
+ tamatsukuriTransport()+actions(link('stay','逐晚住宿'),link('matsue','松江退房'))
 }
-function excursion(){const h=config.boat;return card(head('1/13 松江散步','',badge('建議行程'))+'<p>'+h.plan+'</p><small>'+h.pass+'</small><p>'+h.rain+'</p>'+actions(src(23),src(24),src(25),src(26)),'pad')}
+function tamatsukuriTransport(){
+ const t=config.tamatsukuriTransit;
+ return card(head('1/14 松江去玉造溫泉','一畑巴士 62',badge('候選','warn'))+
+  t.outbound.map(([boarding,arrival])=>line('train',arrival,boarding)).join('')+
+  '<p>'+t.walk+'</p><p>'+t.fare+'</p><p class="muted">'+t.note+'</p>'+
+  actions(btn(t.walkMap,'落車後步行地圖'),src(t.sources[0]),src(t.sources[2])),'pad')+
+ card(head('1/15 離開玉造溫泉','')+'<p>'+t.station+'</p>'+
+  '<details><summary class="summary">行程改動先用 · 巴士 31 返松江</summary>'+
+  t.inbound.map(([boarding,arrival])=>line('train',boarding,arrival)).join('')+
+  '<p>'+t.returnNote+'</p>'+actions(src(t.sources[1]))+'</details>','pad');
+}
+function excursion(){const h=config.boat;return card(head('松江市內候選景點','',badge('1/14 景點待選'))+'<p>'+h.plan+'</p>'+
+ h.options.map(x=>tick([x.id,'calendar','景點',x.title,x.time+' · '+x.state])).join('')+'<small>'+h.pass+'</small><p>'+h.rain+'</p>'+actions(src(23),src(24),src(25),src(26)),'pad')}
 function day12Onward(){
  const {onward}=config.day12Travel;
  return line('train',onward.name,onward.route,badge(onward.status,'ok'));
@@ -1502,7 +1589,7 @@ function day12Travel(){
  actions(src(trip.source),src(trip.source+1),link('tottori','鳥取半日遊','textlink')),'pad');
 }
 
-function matsue(){const m=config.matsue;return head('松江住宿','まつえ',badge(m.dates,'ok'))+day12Travel()+'<div class="cols">'+card('<h3 lang="ja">'+m.name+'</h3><small>'+m.en+'</small><p lang="ja">'+m.address+'</p>'+actions(btn(m.map,'酒店地圖','btn solid')))+card(head('1/12 – 1/14','',badge('已預訂','ok'))+'<p>1/12 從城崎溫泉前往松江，連住兩晚。1/14 退房，轉往玉造溫泉。</p><p class="notice">'+matsueStatus()+'</p>'+actions(link('budget','開支明細'),'<button class="btn" data-day="2">1/12 行程</button>','<button class="btn" data-day="3">1/13 行程</button>','<button class="btn" data-day="4">1/14 行程</button>'))+'</div>'+actions(link('stay','逐晚住宿'),link('kai','下一站 · 界 玉造'),link('ginka','銀花送站'))}
+function matsue(){const m=config.matsue;return head('松江住宿','まつえ',badge(m.dates,'ok'))+'<p class="notice">1/12 19:16 到松江後，預留晚餐同入住安頓。1/13 即日來回出雲，夜晚續住松江。1/14 先喺松江市內觀光，再去玉造溫泉。</p>'+day12Travel()+'<div class="cols">'+card('<h3 lang="ja">'+m.name+'</h3><small>'+m.en+'</small><p lang="ja">'+m.address+'</p>'+actions(btn(m.map,'酒店地圖','btn solid')))+card(head('1/12 – 1/14','',badge('已預訂','ok'))+'<p>1/12 至 1/14 連住兩晚。</p><p class="notice">'+matsueStatus()+'</p>'+actions(link('budget','開支明細'),'<button class="btn" data-day="2">1/12 行程</button>','<button class="btn" data-day="3">1/13 行程</button>','<button class="btn" data-day="4">1/14 行程</button>'))+'</div>'+actions(link('stay','逐晚住宿'),link('kai','下一站 · 界 玉造'),link('ginka','銀花送站'))}
 function stay(){return head('逐晚住宿','しゅくはく',badge('7 / 7 晚已訂'))+filters('hf',['全部','已預訂','未預訂'])+'<div class="tiles">'+(config.nights.map((v,i)=>{
  let h=[H,config.second,config.matsue,config.kai,config.umeda][v],status=h?'已預訂':'未預訂';
  if(ui.hf!=='全部'&&ui.hf!==status)return '';
@@ -1569,7 +1656,7 @@ document.addEventListener('change',async e=>{
  if(b.id==='import'){try{let f=b.files[0];if(!f||f.size>1000000)throw Error();let j=JSON.parse(await f.text());if(j.trip_id!==config.trip_id||j.schema!==1)throw Error();restore(j.state);save();$('#result').textContent='已匯入個人紀錄'}catch{$('#result').textContent='請選擇呢個旅程嘅有效 JSON 備份。'}b.value=''}
 });
 const sheet=(a,b)=>'<section class="sheet">'+head(a)+b+'</section>';
-function printView(){return sheet(config.tripName+' ｜ 準備清單',card(tasks().map(t=>tick(t,t[3])).join('')))+sheet('1/10 ｜ 日本時間 · 兩段 JR 已劃位',chart()+'<div class="pair">'+config.railOptions.map((k,i)=>card(head(k)+railway(i))).join('')+'</div><p>其他班次為未劃位備案。'+P.scope+'</p>')+sheet('到達卡及機票',arrival(true)+bookings())+sheet('1/11 – 12 ｜ 銀花接送',ginka())+sheet('1/12 ｜ 鳥取半日遊',tottori())+sheet('1/12 – 14 ｜ 松江住宿',matsue())+sheet('1/13 ｜ 松江建議行程',excursion())+sheet('1/14 – 15 ｜ 玉造溫泉',kai())+sheet('1/15 – 17 ｜ 大阪梅田',umeda())+sheet('每日行程',D.map((d,i)=>line('calendar',day(i)+'　'+d.name,d.sub)).join('')+card('<h3>JR Pass · 1/10–16</h3><p>'+P.collect+'</p><p>1/17 機場交通另計。</p>'))+sheet('旅程開支',expensePanel())+sheet('預算及緊急求助','<div class="pair">'+card(summary('HKD'))+card(summary('JPY'))+'</div>'+card(phone))}
+function printView(){return sheet(config.tripName+' ｜ 準備清單',card(tasks().map(t=>tick(t,t[3])).join('')))+sheet('1/10 ｜ 日本時間 · 兩段 JR 已劃位',chart()+'<div class="pair">'+config.railOptions.map((k,i)=>card(head(k)+railway(i))).join('')+'</div><p>其他班次為未劃位備案。'+P.scope+'</p>')+sheet('到達卡及機票',arrival(true)+bookings())+sheet('1/11 – 12 ｜ 銀花接送',ginka())+sheet('1/12 ｜ 鳥取半日遊',tottori())+sheet('1/12 – 14 ｜ 松江住宿',matsue())+sheet('1/14 ｜ 松江市內候選景點',excursion())+sheet('1/14 – 15 ｜ 玉造溫泉',kai())+sheet('1/15 – 17 ｜ 大阪梅田',umeda())+sheet('每日行程',D.map((d,i)=>line('calendar',day(i)+'　'+d.name,d.sub)).join('')+card('<h3>JR Pass · 1/10–16</h3><p>'+P.collect+'</p><p>1/17 機場交通另計。</p>'))+sheet('旅程開支',expensePanel())+sheet('預算及緊急求助','<div class="pair">'+card(summary('HKD'))+card(summary('JPY'))+'</div>'+card(phone))}
 const clean='<!doctype html>'+document.documentElement.outerHTML;
 window.onbeforeprint=()=>$('.print').innerHTML=printView();
 window.onhashchange=()=>{render();scrollTo(0,0)};render();setInterval(()=>$('#count').textContent=count(),60000)
