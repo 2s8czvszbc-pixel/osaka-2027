@@ -356,9 +356,9 @@ const config={
     },
     {
      "id": "ginka-station",
-     "time": "16:15 首選 · 17:15 備案（JST）",
+     "time": "16:15 JST",
      "title": "JR 城崎溫泉站 → 銀花",
-     "state": "酒店回覆時間有出入 · 16:15 待確認"
+     "state": "酒店已確認 · 兩位"
     },
     {
      "id": "ginka-in",
@@ -368,7 +368,7 @@ const config={
     }
    ],
    "name": "天橋立 → 豐岡 → 城崎溫泉",
-   "sub": "濱風 3 已劃位 · 16:15 接車待確認",
+   "sub": "濱風 3 已劃位 · 銀花 16:15 接車已確認",
    "city": [
     "宮津",
     "天橋立",
@@ -702,8 +702,8 @@ const config={
    "ginka-transfers",
    "train",
    "交通",
-   "核對銀花接送",
-   "1/11 16:15 待確認 · 1/12 早餐安排送站",
+   "早餐時確認銀花送站",
+   "1/11 16:15 接車已確認 · 1/12 09:30 送站待安排",
    1
   ],
   [
@@ -1153,7 +1153,7 @@ const config={
   ],
   [
    "ginka-transfers",
-   "銀花接送"
+   "銀花送站待安排"
   ],
   [
    "hotel",
@@ -1181,7 +1181,7 @@ const config={
   "access": "JR 城崎温泉駅到酒店約 10 分鐘，可乘的士或預約接送。",
   "pickup": "14:15、15:15、16:15、17:15、18:15",
   "pickupRule": "限 8 人，須事先預約，無預約不開車。",
-  "candidate": "首選 16:15 車站接車。15:08 到站後相隔 67 分鐘。酒店回覆時間有出入，兩位嘅 16:15 接車仍未確認。 集合點按酒店指示係 JR 城崎溫泉站前迴旋處（站前 rotary）。 17:15 接車係備案，亦未預約。",
+  "candidate": "銀花已確認兩位 16:15 接車（日本時間）。濱風 3 號 15:08 到站，預留 67 分鐘。 集合點按酒店指示係 JR 城崎溫泉站前迴旋處（站前 rotary）。",
   "dropoff": "09:00、09:30、10:00、10:30、11:00",
   "dropRule": "早上只送客到站。酒店會喺早餐時問想幾點送站。建議 09:30 出發，方便趕 10:49 濱風 1 號。09:30 仍係候選，時間未確認。",
   "shuttleNote": "官網未列車費。交通或天氣可能影響服務。"
@@ -1241,8 +1241,7 @@ const config={
    "status": "已劃位"
   },
   "transfer": "豐岡預留 18 分鐘轉車，可行 JR 連絡通道。兩段鐵路均適用關西＆山陰周遊券。",
-  "pickup": "首選 16:15 車站接車。15:08 到站後相隔 67 分鐘。酒店回覆時間有出入，兩位嘅 16:15 接車仍未確認。",
-  "fallback": "17:15 接車係備案，亦未預約。",
+  "pickup": "銀花已確認兩位 16:15 接車（日本時間）。濱風 3 號 15:08 到站，預留 67 分鐘。",
   "notice": "1/11 係日本公眾假期（成人之日）。丹鐵時刻按公布資料列為候選，出發前再查當日營運。",
   "links": [
    27,
@@ -1557,10 +1556,10 @@ function budget(){let c=ui.cc;return head('旅程開支','ししゅつ')+expense
 function empty(){return '<div class="empty">暫時冇符合嘅資料。<br><button class="btn pad" data-reset>清除篩選</button></div>'}
 function home(){return '<div class="board">'+hero()+flightBox()+ticket()+miniDays()+miniMoney()+weather()+todo()+chart()+'</div>'}
 function eventList(i){return D[i].items.map(x=>tick([x.id,'calendar','',x.title,x.time+' · '+x.state])).join('')}
-function daily(){let rows=D.map((d,i)=>({d,i})).filter(({d,i})=>(ui.dd==='全部'||ui.dd===day(i))&&(ui.dc==='全部'||d.city.includes(ui.dc))&&(ui.df==='全部'||d.categories.includes(ui.df)));return head('每日行程','にってい',badge(rows.length+' 日'))+card(filters('dd',['全部',...D.map((_,i)=>day(i))])+filters('dc',['全部','香港','關西機場','京都','宮津','天橋立','豐岡','城崎溫泉','鳥取','松江','出雲','玉造溫泉','安來','岡山','大阪','梅田'])+filters('df',['全部','交通','住宿','餐廳','景點','航班']))+'<div class="stack pad">'+(rows.map(({d,i})=>'<details class="card tday" '+(ui.dd===day(i)?'open':'')+'><summary class="summary">'+date(i)+'<div class="grow"><h3>'+d.name+'</h3><small>'+d.sub+'</small></div>'+photo(d.photo)+'</summary><div class="content full">'+eventList(i)+(i===1?'<details><summary class="summary">睇濱風 3 同接車安排</summary>'+jan11Journey()+'</details>':'')+'<p>'+[i===0?'宮津 · 已預訂首晚':i===1?'城崎溫泉 · 銀花，須提前預約接車':i===2?'先遊鳥取，19:16 到松江後預留晚餐同入住安頓。':i===3?'即日來回出雲，夜晚返御宿 野乃松江。':i===4?'先遊松江市內，再往玉造溫泉。松江景點及時段待選。':i===5?'安來到岡山已劃位。往安來及岡山到大阪嘅接駁待安排，夜晚到梅田。':i===6?'續住梅田，不包餐。今日係 JR Pass 最後一日。':i===7?'回港 · JR Pass 已過期':'住宿、交通及活動待確認']+'</p>'+actions(i===0?link('arrival','日文到達卡'):i===1?link('ginka','濱風 3 同銀花接送'):i===2?link('ginka','銀花接送'):link('stay','住宿'),i>=2&&i<=4?link('matsue','松江住宿'):'',i===2?link('tottori','鳥取半日遊'):'',i===4?link('kai','界 玉造 · 巴士同接駁'):i===5?link('kai','八雲 24 及新幹線候選'):'',i>=5?link('umeda','梅田入住及交通'):'',link('transport','交通'),link('weather','天氣'))+(i===4?'<details class="pad"><summary class="summary">查看松江市內候選景點</summary>'+excursion()+'</details>':'')+'<label class="field pad">當日筆記<textarea data-note="'+i+'" maxlength="20000" placeholder="只存喺呢個瀏覽器，請勿輸入敏感資料。">'+esc(state.notes[d.date])+'</textarea></label></div></details>').join('')||empty())+'</div>'}
+function daily(){let rows=D.map((d,i)=>({d,i})).filter(({d,i})=>(ui.dd==='全部'||ui.dd===day(i))&&(ui.dc==='全部'||d.city.includes(ui.dc))&&(ui.df==='全部'||d.categories.includes(ui.df)));return head('每日行程','にってい',badge(rows.length+' 日'))+card(filters('dd',['全部',...D.map((_,i)=>day(i))])+filters('dc',['全部','香港','關西機場','京都','宮津','天橋立','豐岡','城崎溫泉','鳥取','松江','出雲','玉造溫泉','安來','岡山','大阪','梅田'])+filters('df',['全部','交通','住宿','餐廳','景點','航班']))+'<div class="stack pad">'+(rows.map(({d,i})=>'<details class="card tday" '+(ui.dd===day(i)?'open':'')+'><summary class="summary">'+date(i)+'<div class="grow"><h3>'+d.name+'</h3><small>'+d.sub+'</small></div>'+photo(d.photo)+'</summary><div class="content full">'+eventList(i)+(i===1?'<details><summary class="summary">睇濱風 3 同接車安排</summary>'+jan11Journey()+'</details>':'')+'<p>'+[i===0?'宮津 · 已預訂首晚':i===1?'城崎溫泉 · 銀花，16:15 接車已確認':i===2?'先遊鳥取，19:16 到松江後預留晚餐同入住安頓。':i===3?'即日來回出雲，夜晚返御宿 野乃松江。':i===4?'先遊松江市內，再往玉造溫泉。松江景點及時段待選。':i===5?'安來到岡山已劃位。往安來及岡山到大阪嘅接駁待安排，夜晚到梅田。':i===6?'續住梅田，不包餐。今日係 JR Pass 最後一日。':i===7?'回港 · JR Pass 已過期':'住宿、交通及活動待確認']+'</p>'+actions(i===0?link('arrival','日文到達卡'):i===1?link('ginka','濱風 3 同銀花接送'):i===2?link('ginka','銀花接送'):link('stay','住宿'),i>=2&&i<=4?link('matsue','松江住宿'):'',i===2?link('tottori','鳥取半日遊'):'',i===4?link('kai','界 玉造 · 巴士同接駁'):i===5?link('kai','八雲 24 及新幹線候選'):'',i>=5?link('umeda','梅田入住及交通'):'',link('transport','交通'),link('weather','天氣'))+(i===4?'<details class="pad"><summary class="summary">查看松江市內候選景點</summary>'+excursion()+'</details>':'')+'<label class="field pad">當日筆記<textarea data-note="'+i+'" maxlength="20000" placeholder="只存喺呢個瀏覽器，請勿輸入敏感資料。">'+esc(state.notes[d.date])+'</textarea></label></div></details>').join('')||empty())+'</div>'}
 function itineraryMap(){let [s,k,n,x,y,v]=config.stops[ui.city];return head('路線地圖','ちず')+'<div class="expanded '+(ui.zoom?'zoom':'')+'">'+chart()+'</div><p class="muted">路線示意 · 按城市查看資料，按朱紅鐵路查看轉車方案。金茶色虛線係候選路段。1/12 遊鳥取，傍晚 17:44 往松江已劃位。</p>'+card(head(s+' · '+k,'',badge(n,v<0?'idle':'ok'))+(v<0?'<p>呢個地點仍然係候選，未有確認日期、住宿或車票。</p>':ui.city===7?actions(link('umeda','大阪梅田住宿','btn solid'),btn(config.umeda.map,'梅田酒店地圖'),'<button class="btn" data-day="7">1/17 回程</button>'):ui.city===5?actions(link('tottori','1/12 鳥取半日遊','btn solid'),'<button class="btn" data-day="2">1/12 行程</button>'):ui.city===6?actions(link('matsue','松江住宿','btn solid'),link('kai','界 玉造'),btn(config.kai.map,'玉造酒店地圖'),'<button class="btn" data-day="2">1/12 行程</button>'):ui.city===4?actions('<button class="btn" data-day="1">1/11 前往城崎</button>','<button class="btn" data-day="2">1/12 離開</button>',link('ginka','銀花接送')):actions('<button class="btn" data-day="0">1/10 到埗</button>',ui.city===3?'<button class="btn" data-day="1">1/11 退房</button>':ui.city<2?'<button class="btn" data-day="7">1/17 回程</button>':'',link('transport','轉車方案'),ui.city===3?link('arrival','宮津酒店'):''))+btn('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(['Hong Kong International Airport','Kansai International Airport','Kyoto Station','Miyazu Station','Kinosaki Onsen','Tottori Station',config.matsue.name+' '+config.matsue.address,'Osaka Station'][ui.city]),'Google Maps','btn pad'))}
 const railway=i=>config.legs[i].map(([t,s,m])=>'<div class="leg"><time>'+t+'</time><div><b>'+s+'</b><small>'+m+'</small></div></div>').join('');
-function transport(){let r=ui.r;return head('交通','こうつう',link('bookings','來回航班'))+actions(link('umeda','1/15 – 17 大阪梅田交通'),link('kai','1/14 松江巴士 · 1/15 八雲 24'),link('tottori','1/12 鳥取半日遊'),link('matsue','1/12 濱風 1 號及傍晚接駁','textlink'),link('ginka','1/11 濱風 3 已劃位 · 銀花接送待確認','textlink'))+'<p class="notice">1/17 周遊券已過期，回程去關西機場要另付車費。</p>'+filters('tr',['全部','周遊券涵蓋','需預約','另付車費'])+
+function transport(){let r=ui.r;return head('交通','こうつう',link('bookings','來回航班'))+actions(link('umeda','1/15 – 17 大阪梅田交通'),link('kai','1/14 松江巴士 · 1/15 八雲 24'),link('tottori','1/12 鳥取半日遊'),link('matsue','1/12 濱風 1 號及傍晚接駁','textlink'),link('ginka','1/11 濱風 3 已劃位 · 銀花 16:15 接車已確認','textlink'))+'<p class="notice">1/17 周遊券已過期，回程去關西機場要另付車費。</p>'+filters('tr',['全部','周遊券涵蓋','需預約','另付車費'])+
  (ui.tr==='周遊券涵蓋'?card(head(P.title,'',badge('未取票','warn'))+'<p>'+P.valid+' · '+P.quantity+'</p><p>'+P.scope+'</p><p>'+P.collect+'</p>'+actions(src(7),src(8),src(9))):ui.tr==='需預約'?card(head('指定席安排','',badge('兩段 JR 已劃位','ok'))+line('train','關西機場 → 京都','HARUKA 34 15:14 → 16:34 · 已劃位')+line('train','京都 → 福知山','城崎 13 號 17:28 → 18:53 · 已劃位')+line('train','快速備案','17:39 快速及 20:06 大江山快速，普通座毋須預約。')+actions(link('arrival','四個轉車方案'),src(15),src(18),src(16))):ui.tr==='另付車費'?card(head('其他交通')+line('train','1/17 回程機場交通','由大阪梅田出發，路線待定，另購車票。')+line('map','南海電鐵、地鐵、巴士及的士','不在本次周遊券涵蓋範圍。往難波可另查南海 Rapi:t 或機場急行。')+src(1)):'<div class="cols"><div class="stack">'+card(head('1/10 · 京都轉車','',badge('兩段 JR 已劃位','ok'))+'<p>13:05 關西機場 T1。入境、行李同取票預留 90–120 分鐘或以上。15:14 HARUKA 34 已劃位，到京都有 54 分鐘轉車。</p>'+filters('r',config.railOptions.map((s,i)=>s))+railway(r)+'<small>日本時間 · 已公布時刻表，未核實當日運行。21:13 未必係尾班車。</small><p>'+H.walk+'</p>'+actions(link('arrival','宮津到達卡'),src(13),src(14),src(19)))+'</div><div class="stack">'+card(head('JR Pass','',badge('未取票','warn'))+'<h3>'+P.title+'</h3><p>'+P.valid+' · '+P.quantity+'</p><p>'+P.scope+'</p><p>'+P.collect+'</p>'+actions(src(7),src(8),src(9)))+card(head('指定席預約')+'<p>HARUKA 34 同城崎 13 號已劃位。另有京都 17:39 快速備案。</p>'+actions(src(15),src(18),src(16)))+'</div></div>')}
 function arrival(printing=false){return head('宮津到達卡','みやづ')+'<div class="cols">'+card('<p lang="ja">このホテルまでお願いします。</p><h3 lang="ja">'+H.jp+'</h3><p>'+H.address+'</p>'+'<p>'+H.hours+'</p><p>'+H.walk+'</p>'+actions(btn(H.map,'步行導航','btn solid'),link('transport','車程'),link('backup','離線備份')))+card(head('首晚住宿','宮津')+'<p>'+H.name+'</p>'+src(10))+'</div>'+(printing?'':card(head('1/10 · 前往宮津','',badge('兩段 JR 已劃位','ok'))+'<p>13:05 關西機場 T1 到埗，預留 90–120 分鐘或以上入境、取行李同領取周遊券，再搭已劃位嘅 15:14 HARUKA 34。</p>'+filters('r',config.railOptions)+railway(ui.r)+'<small>日本時間 · 福知山 19:12 接駁及備案按公布時刻表。遲到可先買晚餐，酒店內無餐廳。</small>','pad'))}
 function kai(){
@@ -1652,8 +1651,8 @@ function jan11Journey(){
  card(line('train',r.upstream.name,r.upstream.route,badge(r.upstream.status,'warn'))+
   line('train',r.train.name,r.train.route,badge(r.train.status,'ok'))+
   '<p>'+r.transfer+'</p>','pad')+
- card(head('銀花接車','',badge('16:15 未確認','warn'))+
-  '<p class="notice">'+r.pickup+'</p><p>'+r.meeting+'</p><p>'+r.fallback+'</p>'+
+ card(head('銀花接車','',badge('16:15 已確認','ok'))+
+  '<p class="notice">'+r.pickup+'</p><p>'+r.meeting+'</p>'+
   '<p class="muted">'+r.notice+'</p>'+
   actions(...r.links.map(i=>src(i))),'pad');
 }
@@ -1667,7 +1666,7 @@ function ginkaHotel(){
  const times=(list)=>'<div class="actions">'+list.split('、').map(t=>badge(t)).join('')+'</div>';
  return head('銀花接送','ぎんか',badge('日本時間 JST'))+
  card('<h3 lang="ja">'+g.name+'</h3><small>'+g.en+'</small><p lang="ja">'+g.address+'</p>'+actions(btn(g.map,'酒店地圖','btn solid'),btn('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('JR 城崎温泉駅 兵庫県'),'車站地圖'),src(20))+'<p>'+g.access+'</p>')+
- '<div class="cols pad">'+card(head('1/11  接車','',badge('16:15 未確認','warn'))+'<h3>JR 城崎溫泉站 → 銀花</h3>'+times(g.pickup)+'<p>'+g.pickupRule+'</p>')+
+ '<div class="cols pad">'+card(head('1/11  接車','',badge('16:15 已確認','ok'))+'<h3>JR 城崎溫泉站 → 銀花</h3><small>官網公布時段</small>'+times(g.pickup)+'<p>'+g.pickupRule+'</p>')+
  card(head('1/12  送站','',badge('早餐時安排','warn'))+'<h3>銀花 → JR 城崎溫泉站</h3>'+times(g.dropoff)+'<p>'+g.dropRule+'</p><small>'+g.shuttleNote+'</small>')+'</div>'+
  actions('<button class="btn" data-day="1">1/11 行程</button>','<button class="btn" data-day="2">1/12 行程</button>',link('stay','逐晚住宿'))
 }
