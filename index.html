@@ -549,8 +549,8 @@ const config={
     {
      "id": "okayama-osaka",
      "title": "岡山 → 新大阪 → 梅田",
-     "time": "18:47 抵達岡山後",
-     "state": "車次待選 · 未劃位"
+     "time": "19:14 櫻花 766 號首選 · JST",
+     "state": "普通指定席兩位待劃 · JR 綠色窗口"
     },
     {
      "id": "umeda-in",
@@ -636,6 +636,14 @@ const config={
   }
  ],
  "tasks": [
+  [
+   "okayama-reserve",
+   "train",
+   "交通",
+   "岡山 → 新大阪劃位",
+   "1/15 櫻花 766 號優先 · 普通車指定席兩位 · JR 綠色窗口",
+   1
+  ],
   [
    "book-air",
    "plane",
@@ -1128,6 +1136,10 @@ const config={
  ],
  "pick": [
   [
+   "okayama-reserve",
+   "岡山 → 新大阪待劃位"
+  ],
+  [
    "book-air",
    "預訂航班"
   ],
@@ -1397,24 +1409,32 @@ const config={
    "route": "安來 16:22 → 岡山 18:47",
    "status": "已劃位"
   },
-  "osaka": "岡山轉新大阪車次待選，兩班候選均未劃位。新大阪往梅田及酒店抵達時間待定，預計夜晚入住。",
+  "osaka": "兩班候選均未劃位。新大阪往梅田及酒店抵達時間待定，預計夜晚入住。",
   "note": "日本時間 JST。候選班次按 JR 西日本 1/15 公布時刻表，出發前再查營運同座位。",
-  "passNote": "關西＆山陰周遊券涵蓋岡山至新大阪嘅山陽新幹線指定席。",
+  "passNote": "關西＆山陰周遊券涵蓋此段普通車指定席，毋須另付車費。指定席搭乘次數不限。",
   "candidates": [
    {
     "name": "櫻花 766 號（さくら766号）",
     "route": "岡山 19:14 → 新大阪 19:59",
     "gap": "27 分鐘轉車",
-    "url": "https://timetable.jr-odekake.net/train-timetable/316481?date=20270115"
+    "url": "https://timetable.jr-odekake.net/train-timetable/316481?date=20270115",
+    "preference": "首選"
    },
    {
     "name": "櫻花 768 號（さくら768号）",
     "route": "岡山 19:33 → 新大阪 20:21",
     "gap": "46 分鐘轉車",
-    "url": "https://timetable.jr-odekake.net/train-timetable/316491?date=20270115"
+    "url": "https://timetable.jr-odekake.net/train-timetable/316491?date=20270115",
+    "preference": "備案"
    }
   ],
-  "source": 48
+  "source": 48,
+  "reserveRemark": {
+   "office": "兩位普通車指定席仍待劃位。第 7 次起要到 JR 綠色窗口（みどりの窓口）。",
+   "when": "1/10 取 Pass 時有充足時間可一併問，先確保趕到 15:14 HARUKA。排隊耐就喺 1/15 前去有職員嘅 JR 站辦。",
+   "luggage": "有合適自由席先作備用。行李三邊合計超過 160 cm（至 250 cm）要劃附特大行李位嘅座位。",
+   "source": "https://www.westjr.co.jp/global/tc/ticket/pass/kansai_sanin/"
+  }
  }
 };
 const KEY='osaka-2027-01-shared-v1',D=config.days,H=config.hotel,P=config.pass;
@@ -1567,9 +1587,12 @@ function day15Rail(){
   line('train','界 玉造 → JR 安來站',r.upstream,badge('待安排','warn'))+
   line('train',r.train.name,r.train.route,badge(r.train.status,'ok'))+
 
-'<h3>岡山 → 新大阪 · 候選</h3><p>'+r.osaka+'</p>'+
-  r.candidates.map(c=>line('train',c.name,c.route+' · '+c.gap,btn(c.url,'JR 時刻','textlink'))).join('')+
-  '<p>'+r.passNote+'</p><p class="muted">'+r.note+'</p>'+actions(src(r.source),link('umeda','梅田入住')),'pad');
+  '<h3>岡山 → 新大阪 · 待劃位</h3>'+
+  '<p class="notice"><strong>'+r.reserveRemark.office+'</strong></p>'+
+  r.candidates.map(c=>line('train',c.preference+' · '+c.name,c.route+' · '+c.gap,btn(c.url,'JR 時刻','textlink'))).join('')+
+  '<p>'+r.passNote+'</p><p>'+r.reserveRemark.when+'</p><p>'+r.reserveRemark.luggage+'</p>'+
+  '<p>'+r.osaka+'</p><p class="muted">'+r.note+'</p>'+
+  actions(link('packing','跟進清單'),src(r.source),btn(r.reserveRemark.source,'JR 周遊券規則','textlink'),link('umeda','梅田入住')),'pad');
 }
 function excursion(){const h=config.boat;return card(head('松江市內候選景點','',badge('1/14 景點待選'))+'<p>'+h.plan+'</p>'+
  h.options.map(x=>tick([x.id,'calendar','景點',x.title,x.time+' · '+x.state])).join('')+'<small>'+h.pass+'</small><p>'+h.rain+'</p>'+actions(src(23),src(24),src(25),src(26)),'pad')}
