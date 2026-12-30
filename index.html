@@ -32,6 +32,24 @@ main{margin-left:var(--aside);padding:0 clamp(15px,1.75vw,34px) 12px}.wrap{max-w
 .expenses .line>b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .money .textlink{font-size:14px}
 @media(min-width:640px) and (max-width:1120px){.money .paid-pair strong{font-size:20px}}
+/* JMA trip cards */
+.wx-overview small{white-space:nowrap}
+.wx-stamp,.wx-day-title,.wx-place-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.wx-stamp span,.wx-day small,.wx-trend small,.wx-source-times{color:var(--muted);font-size:.82rem}
+.wx-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin:var(--gap) 0}
+.wx-day{padding:14px 16px;min-width:0;break-inside:avoid}
+.wx-day-title h3{margin:0}
+.wx-place{padding:8px 0;border-top:1px solid var(--line);margin-top:8px}
+.wx-place small,.wx-trend small{display:block;line-height:1.4}
+.wx-place p{margin:3px 0}
+.wx-period{font-size:.83rem;color:var(--muted)}
+.wx-trend{list-style:none;padding:0;margin:.5rem 0}
+.wx-trend li{display:grid;grid-template-columns:minmax(0,1fr) minmax(86px,auto);gap:8px;
+ align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.wx-trend li>div:last-child{text-align:right}
+.wx-source-times summary{cursor:pointer;padding:4px 0}
+@media(max-width:620px){.wx-days{grid-template-columns:minmax(0,1fr)}.wx-day{padding:12px 14px}.wx-overview small{font-size:.65rem}}
+@media print{.wx-days{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.wx-day{padding:6px 10px}.wx-day .wx-place{padding:4px 0;margin-top:4px}.wx-trend li{padding:3px 0}}
 </style></head>
 <body><aside></aside><main><div class="wrap"><header class="mast"></header><div id="view"></div><footer class="foot"></footer></div></main><nav class="mobile" aria-label="手機導覽"></nav><div class="alert" role="status"></div><div class="print"></div>
 <script>
@@ -1068,16 +1086,276 @@ const config={
   4,
   4
  ],
- "weather": [
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null
- ],
+ "weather": {
+  "checkedAt": "2026-12-30T20:00+09:00",
+  "areas": {
+   "osaka": {
+    "shortArea": "大阪府",
+    "weeklyArea": "大阪府",
+    "station": "大阪",
+    "forecastUrl": "https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=270000",
+    "outlookUrl": "https://www.data.jma.go.jp/cpd/twoweek/?fuk=62"
+   },
+   "miyazu": {
+    "shortArea": "京都府北部",
+    "weeklyArea": "京都府北部",
+    "station": "舞鶴",
+    "forecastUrl": "https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=260000",
+    "outlookUrl": "https://www.data.jma.go.jp/cpd/twoweek/?fuk=61"
+   },
+   "kinosaki": {
+    "shortArea": "兵庫縣北部",
+    "weeklyArea": "兵庫縣北部",
+    "station": "豐岡",
+    "forecastUrl": "https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=280000",
+    "outlookUrl": "https://www.data.jma.go.jp/cpd/twoweek/?fuk=63"
+   },
+   "tottori": {
+    "shortArea": "鳥取縣東部",
+    "weeklyArea": "鳥取縣",
+    "station": "鳥取",
+    "forecastUrl": "https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=310000",
+    "outlookUrl": "https://www.data.jma.go.jp/cpd/twoweek/?fuk=69"
+   },
+   "matsue": {
+    "shortArea": "島根縣東部",
+    "weeklyArea": "島根縣",
+    "station": "松江",
+    "forecastUrl": "https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=320000",
+    "outlookUrl": "https://www.data.jma.go.jp/cpd/twoweek/?fuk=68"
+   },
+   "okayama": {
+    "shortArea": "岡山縣南部",
+    "weeklyArea": "岡山縣南部",
+    "station": "岡山",
+    "forecastUrl": "https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=330000",
+    "outlookUrl": "https://www.data.jma.go.jp/cpd/twoweek/?fuk=66"
+   }
+  },
+  "sources": [
+   {
+    "area": "osaka",
+    "shortIssued": "2026-12-30T17:00:00+09:00",
+    "weeklyIssued": "2026-12-30T17:00:00+09:00",
+    "weeklyThrough": "2027-01-06"
+   },
+   {
+    "area": "miyazu",
+    "shortIssued": "2026-12-30T17:00:00+09:00",
+    "weeklyIssued": "2026-12-30T17:00:00+09:00",
+    "weeklyThrough": "2027-01-06"
+   },
+   {
+    "area": "kinosaki",
+    "shortIssued": "2026-12-30T17:00:00+09:00",
+    "weeklyIssued": "2026-12-30T17:00:00+09:00",
+    "weeklyThrough": "2027-01-06"
+   },
+   {
+    "area": "tottori",
+    "shortIssued": "2026-12-30T17:00:00+09:00",
+    "weeklyIssued": "2026-12-30T17:00:00+09:00",
+    "weeklyThrough": "2027-01-06"
+   },
+   {
+    "area": "matsue",
+    "shortIssued": "2026-12-30T17:00:00+09:00",
+    "weeklyIssued": "2026-12-30T17:00:00+09:00",
+    "weeklyThrough": "2027-01-06"
+   },
+   {
+    "area": "okayama",
+    "shortIssued": "2026-12-30T17:00:00+09:00",
+    "weeklyIssued": "2026-12-30T17:00:00+09:00",
+    "weeklyThrough": "2027-01-06"
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-01-10",
+    "places": [
+     {
+      "area": "osaka",
+      "name": "關西機場（KIX）",
+      "forecast": null
+     },
+     {
+      "area": "miyazu",
+      "name": "宮津／天橋立",
+      "forecast": null
+     }
+    ]
+   },
+   {
+    "date": "2027-01-11",
+    "places": [
+     {
+      "area": "miyazu",
+      "name": "宮津／天橋立",
+      "forecast": null
+     },
+     {
+      "area": "kinosaki",
+      "name": "城崎溫泉",
+      "forecast": null
+     }
+    ]
+   },
+   {
+    "date": "2027-01-12",
+    "places": [
+     {
+      "area": "kinosaki",
+      "name": "城崎溫泉",
+      "forecast": null
+     },
+     {
+      "area": "tottori",
+      "name": "鳥取",
+      "forecast": null
+     },
+     {
+      "area": "matsue",
+      "name": "松江",
+      "forecast": null
+     }
+    ]
+   },
+   {
+    "date": "2027-01-13",
+    "places": [
+     {
+      "area": "matsue",
+      "name": "出雲／松江",
+      "forecast": null
+     }
+    ]
+   },
+   {
+    "date": "2027-01-14",
+    "places": [
+     {
+      "area": "matsue",
+      "name": "松江／玉造溫泉",
+      "forecast": null
+     }
+    ]
+   },
+   {
+    "date": "2027-01-15",
+    "places": [
+     {
+      "area": "matsue",
+      "name": "玉造溫泉／安來",
+      "forecast": null
+     },
+     {
+      "area": "okayama",
+      "name": "岡山",
+      "forecast": null
+     },
+     {
+      "area": "osaka",
+      "name": "大阪",
+      "forecast": null
+     }
+    ]
+   },
+   {
+    "date": "2027-01-16",
+    "places": [
+     {
+      "area": "osaka",
+      "name": "大阪",
+      "forecast": null
+     }
+    ]
+   },
+   {
+    "date": "2027-01-17",
+    "places": [
+     {
+      "area": "osaka",
+      "name": "大阪／關西機場（KIX）",
+      "forecast": null
+     }
+    ]
+   }
+  ],
+  "outlook": [
+   {
+    "area": "osaka",
+    "start": "2027-01-09",
+    "end": "2027-01-13",
+    "overlap": [
+     "2027-01-10"
+    ],
+    "high": 10,
+    "low": 4,
+    "highRank": "接近常年",
+    "lowRank": "接近常年",
+    "dataUpdated": "2026-12-30T17:00+09:00"
+   },
+   {
+    "area": "miyazu",
+    "start": "2027-01-09",
+    "end": "2027-01-13",
+    "overlap": [
+     "2027-01-10",
+     "2027-01-11"
+    ],
+    "high": 9,
+    "low": 1,
+    "highRank": "接近常年",
+    "lowRank": "接近常年",
+    "dataUpdated": "2026-12-30T17:00+09:00"
+   },
+   {
+    "area": "kinosaki",
+    "start": "2027-01-09",
+    "end": "2027-01-13",
+    "overlap": [
+     "2027-01-11",
+     "2027-01-12"
+    ],
+    "high": 8,
+    "low": 1,
+    "highRank": "接近常年",
+    "lowRank": "偏高",
+    "dataUpdated": "2026-12-30T17:00+09:00"
+   },
+   {
+    "area": "tottori",
+    "start": "2027-01-09",
+    "end": "2027-01-13",
+    "overlap": [
+     "2027-01-12"
+    ],
+    "high": 9,
+    "low": 2,
+    "highRank": "接近常年",
+    "lowRank": "接近常年",
+    "dataUpdated": "2026-12-30T17:00+09:00"
+   },
+   {
+    "area": "matsue",
+    "start": "2027-01-09",
+    "end": "2027-01-13",
+    "overlap": [
+     "2027-01-12",
+     "2027-01-13"
+    ],
+    "high": 9,
+    "low": 2,
+    "highRank": "接近常年",
+    "lowRank": "接近常年",
+    "dataUpdated": "2026-12-30T17:00+09:00"
+   }
+  ],
+  "outlookStatus": "current",
+  "outlookUrl": "https://www.data.jma.go.jp/cpd/twoweek/",
+  "warningUrl": "https://www.jma.go.jp/bosai/warning/"
+ },
  "labels": [
   [
    "overview",
@@ -1172,7 +1450,6 @@ const config={
  "tripName": "關西山陰之旅",
  "subtitle": "2027年1月10日 – 17日 · 2人 · 關西山陰 8日間",
  "people": 2,
- "weatherInfo": "氣溫待更新 · 冬天帶備防風外套，分層保暖。",
  "second": {
   "name": "城崎 円山川温泉 銀花",
   "en": "Ginka · Kyoritsu Resort",
@@ -1483,7 +1760,7 @@ function chrome(id){
  let n=([a,k,t,j],m)=>'<a href="#'+a+'" class="'+(m?'':'navitem')+'" '+(id===a||a==='more'&&!(m?['overview','daily','transport','packing']:config.labels.slice(0,7).map(t=>t[0])).includes(id)?'aria-current="page"':'')+'>'+ico(k)+(m?t:'<div><b>'+t+'</b><small>'+j+'</small></div>')+'</a>';
  $('aside').innerHTML=link('overview',crest+'<em>旅のしおり</em><strong>關西山陰</strong><span>KANSAI SAN-IN<br>JOURNEY　<i class="stamp">旅</i></span>','logo')+'<nav>'+config.labels.map(x=>n(x,false)).join('')+'</nav><div class="people"><div class="inline">'+ico('people')+'2 位旅客 · Hong Kong</div></div>';
  $('.mobile').innerHTML=[0,1,2,5,7].map(i=>n(config.labels[i],true)).join('');
- $('.mast').innerHTML='<div class="brand"><div class="vertical">関西・山陰の旅</div><div><h1>'+config.tripName+'</h1><div class="sub">'+config.subtitle+'</div></div></div><div class="widgets"><span class="pill">'+ico('calendar')+'<span id="count">'+count()+'</span></span>'+link('weather',ico('cloud')+'<b>天氣待更新</b>','inline weather-mini')+link('packing','<span aria-label="待辦清單">'+ico('bell')+'</span>','round')+link('emergency','<span aria-label="緊急求助">'+ico('help')+'</span>','round')+'</div>';
+ $('.mast').innerHTML='<div class="brand"><div class="vertical">関西・山陰の旅</div><div><h1>'+config.tripName+'</h1><div class="sub">'+config.subtitle+'</div></div></div><div class="widgets"><span class="pill">'+ico('calendar')+'<span id="count">'+count()+'</span></span>'+link('weather',ico('cloud')+'<b>'+wxStatus()+'</b>','inline weather-mini')+link('packing','<span aria-label="待辦清單">'+ico('bell')+'</span>','round')+link('emergency','<span aria-label="緊急求助">'+ico('help')+'</span>','round')+'</div>';
  $('.foot').innerHTML=link('emergency','緊急求助','')+link('backup','離線及備份','')+link('sources','官方資料','')+'<span>插畫示意 · 非即時資訊</span>';
 }
 function filters(k,list){return '<div class="filters">'+list.map(s=>'<button class="chip" data-filter="'+k+'" data-v="'+s+'" aria-pressed="'+((k==='r'?config.railOptions[ui.r]:ui[k])===s)+'">'+s+'</button>').join('')+'</div>'}
@@ -1491,7 +1768,73 @@ function hero(){return card('<div class="scenery"><span class="cap">◆ 首晚 �
 function flightBox(){return card(head('航班','ひこうき',ico('plane'))+config.flights.map(([no,d,a,b,c,x,y,z],i)=>'<div class="flight"><div class="split"><b>'+no+'</b><small>'+d+' · '+(i?'回程':'去程')+'</small></div><div class="fly"><div><strong>'+a+'</strong><small>'+b+'<br>'+c+'</small></div><i>'+ico('plane')+'</i><div><strong>'+x+'</strong><small>'+y+'<br>'+z+'</small></div></div></div>').join('')+link('bookings','HK Express · 詳情','textlink'),'air')}
 function ticket(){return card(head('交通','こうつう',ico('train'))+'<div class="big">JR Pass</div><b class="caption">'+P.title+'</b><small>'+P.name+'</small><div class="barcode" aria-hidden="true"></div><span class="seal">日本</span><p>有效期　'+P.valid+'<br>張數　　'+P.quantity+'<br>取票　　'+P.pickup+'</p><div class="caption">'+badge('未取票','warn')+'</div><span class="engine"></span>'+link('transport','取票及範圍','textlink'),'ticket')}
 function miniDays(){return card(head('每日行程','にってい')+D.slice(0,3).map((d,i)=>'<button class="miniDay" data-day="'+i+'">'+date(i)+'<span class="grow"><b>'+d.name+'</b><small>'+d.sub+'</small></span>'+photo(d.photo)+'</button>').join('')+link('daily','查看完整行程'),'days')}
-function weather(){return card(head('天氣','てんき',link('weather','預報','textlink'))+'<div class="forecast">'+config.weather.map((w,i)=>'<div>'+day(i)+ico(w?.icon||'cloud')+'<small>'+(w?w.high+'° / '+w.low+'°':'— / —')+'</small></div>').join('')+'</div><p class="muted">'+config.weatherInfo+'</p>','weather')}
+function wxEsc(value){return String(value).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function wxDate(value){return Number(value.slice(5,7))+'/'+Number(value.slice(8,10))}
+function wxTime(value){return value?wxDate(value)+' '+value.slice(11,16):'待查'}
+function wxCount(){return config.weather.days.filter(d=>d.places.some(p=>p.forecast)).length}
+function wxStatus(){const n=wxCount();return n?n+'／8 日有預報':'待逐日預報'}
+function weather(){
+ const w=config.weather;
+ return card(head('天氣','てんき',link('weather','旅程天氣','textlink'))+
+  '<div class="forecast wx-overview">'+w.days.map(d=>'<div>'+wxDate(d.date)+ico('cloud')+
+   '<small>'+(d.places.every(p=>p.forecast)?'有預報':d.places.some(p=>p.forecast)?'部分':'待發布')+'</small></div>').join('')+
+  '</div><p class="muted">'+(wxCount()?'按日睇途經地區。':w.outlook.length?'已查到五日平均氣溫展望。':'逐日預報待發布。')+
+  ' · '+wxTime(w.checkedAt)+' JST 核對</p>','weather');
+}
+function wxPlace(place){
+ const w=config.weather,area=w.areas[place.area],f=place.forecast;
+ const scope=f?.scope==='short'?area.shortArea:area.weeklyArea;
+ const areaLabel=scope+(area.shortArea!==area.weeklyArea&&!f?'（短期 '+area.shortArea+'）':'');
+ const temp=f&&(f.high!==null||f.low!==null)?'最高 '+(f.high===null?'—':f.high+'°C')+' · 最低 '+(f.low===null?'—':f.low+'°C'):'';
+ const pop=f?.pop!=null?'降水 '+f.pop+'%（全日）':'';
+ const period=f?.periods.length?'降水分段 '+f.periods.map(([h,p])=>h+' 時 '+p+'%').join(' · '):'';
+ const detail=f?'<p class="wx-values">'+wxEsc(f.weather)+(f.fromHour?'（'+f.fromHour+' 起）':'')+
+  (temp?' · '+temp:'')+(pop?' · '+pop:'')+'</p>'+
+  (period?'<p class="wx-period">'+period+'</p>':'')+
+  '<small>'+ (f.scope==='short'?'短期':'週間')+' · '+wxTime(f.issued)+' JST 發布'+
+  (f.tempIssued?' · 氣溫 '+wxTime(f.tempIssued):'')+'</small>':'';
+ return '<div class="wx-place"><div class="wx-place-top"><strong>'+wxEsc(place.name)+'</strong>'+
+  btn(area.forecastUrl,'JMA ↗','textlink')+'</div><small>'+wxEsc(areaLabel)+' · '+wxEsc(area.station)+
+  '站氣溫</small>'+detail+'</div>';
+}
+function wxOutlook(){
+ const w=config.weather;
+ if(!w.outlook.length)return w.outlookStatus==='unavailable'?card('<p>暫時未能讀取 JMA 兩週氣溫展望。</p>'+btn(w.outlookUrl,'JMA 氣溫展望','textlink'),'pad'):'';
+ return card(head('兩週氣溫展望','',badge(w.outlookStatus==='cached'?'上次資料':'五日平均','warn'))+
+  '<p>高低溫係參考站嘅五日平均。每站只列同旅程重疊嘅時段。</p>'+
+  '<ul class="wx-trend">'+w.outlook.map(row=>{
+   const a=w.areas[row.area],overlap=row.overlap.map(wxDate).join('、');
+   return '<li><div><strong>'+wxEsc(a.station)+'站</strong><small>'+wxDate(row.start)+'–'+wxDate(row.end)+
+    ' · 旅程重疊 '+overlap+'</small></div><div><strong>'+row.high+'° / '+row.low+'°C</strong>'+
+    '<small>平均最高／最低</small></div></li>';
+  }).join('')+'</ul>'+
+  '<p class="muted">資料檔更新 '+[...new Set(w.outlook.map(r=>wxTime(r.dataUpdated)))].join('、')+
+  ' JST。JMA 一般 14:30 發布，14:45 後可查。</p>'+btn(w.outlookUrl,'JMA 兩週氣溫展望','textlink'),'pad');
+}
+function dailyWeather(){
+ const w=config.weather,n=wxCount();
+ const latest=[...new Set(w.sources.map(row=>wxTime(row.weeklyIssued)))].join('、');
+ const end=[...new Set(w.sources.map(row=>wxDate(row.weeklyThrough)))].join('、');
+ const short=[...new Set(w.sources.map(row=>wxTime(row.shortIssued)))].join('、');
+ const stale=Date.now()-Date.parse(w.checkedAt)>18*60*60*1000;
+ const coverage='週間發布 '+latest+' · 最遠日期 '+end+'（JST）';
+ return head('旅程天氣','てんき',badge(wxStatus(),n?'ok':'warn'))+
+  card('<p class="wx-stamp"><strong>日本氣象廳 JMA</strong><span>'+wxTime(w.checkedAt)+' JST 核對</span></p>'+
+   '<p>'+coverage+'</p>'+
+   (!n?'<p class="muted">1/10 起嘅逐日預報待發布。以七日期限推算，1/10 約由 1/3 起可查。</p>':'')+
+   (stale?'<p class="notice">呢份快照距上次核對已超過 18 小時。出門前睇 JMA 最新預報。</p>':'')+
+   '<details class="wx-source-times"><summary>發布時間同官方警報</summary><p>短期最近一期 '+short+
+   ' JST。短期通常 05:00／11:00／17:00，週間通常 11:00／17:00。'+
+   '區域天氣及氣溫站屬參考，沿海同山區天氣可有差異。</p>'+
+   btn(w.warningUrl,'JMA 氣象警報及注意報','textlink')+'</details>','pad')+
+  '<div class="wx-days">'+w.days.map((d,index)=>{
+   const ready=d.places.filter(p=>p.forecast).length;
+   const status=ready===d.places.length?'有預報':ready?'部分地區':'待發布';
+   return '<section class="card wx-day" aria-label="'+wxDate(d.date)+' 天氣">'+
+    '<div class="wx-day-title"><h3>'+wxDate(d.date)+'（'+['日','一','二','三','四','五','六','日'][index]+'）</h3>'+
+    badge(status,ready?'ok':'warn')+'</div>'+d.places.map(wxPlace).join('')+'</section>';
+  }).join('')+'</div>'+wxOutlook();
+}
 function chart(){
  let points=config.stops.map(t=>t.slice(3,5).join(','));
  return card('<div class="panorama">'+head('旅程地圖','たびのちず',current==='map'?'<button class="btn" data-zoom>'+(ui.zoom?'縮小':'放大')+'</button>':link('map','開啟地圖'))+
@@ -1675,7 +2018,7 @@ function bookings(){return head('HK Express','航班時間均為當地時間')+'
 function more(){return head('更多','そのほか')+'<div class="actions">'+[...config.labels.slice(3,7),['arrival','hotel','宮津到達卡'],['matsue','hotel','松江住宿'],['tottori','map','鳥取半日遊'],['kai','hotel','界 玉造'],['umeda','hotel','大阪梅田'],['ginka','hotel','銀花接送'],['bookings','plane','航班'],['weather','weather','天氣'],['emergency','help','緊急求助'],['backup','save','備份'],['sources','map','官方資料']].map(([a,k,t])=>link(a,ico(k)+t,'card')).join('')+'</div>'}
 const phone=line('help','救護及消防','日本境內',btn('tel:119','119'))+line('shield','警察','日本境內',btn('tel:110','110'))+line('help','JNTO','24 小時',btn('tel:+815038162787','+81 50-3816-2787'))+line('help','香港入境處','境外求助',btn('tel:+8521868','+852 1868'));
 function backup(){return head('離線及備份')+'<div class="cols">'+card(head('行程檔案')+'<p>圖片及行程已內嵌。iPhone「檔案」預覽未必執行互動功能，建議另存 PDF。</p>'+actions('<button class="btn solid" id="offline">下載 HTML</button>','<button class="btn" id="print">列印／另存 PDF</button>'))+card(head('個人紀錄')+'<p>清單、筆記、預算及匯率只存喺呢部裝置，唔會同步畀其他人。匯入會覆蓋相同項目，請先匯出備份。</p>'+actions('<button id="export" class="btn">匯出 JSON</button>','<button id="read" class="btn">匯入 JSON</button><input hidden id="import" type="file" accept=".json,application/json">')+'<p id="result" role="status"></p>')+'</div>'}
-function dailyWeather(){return head('八日天氣','てんき')+card('<div class="forecast">'+config.weather.map((w,i)=>'<div>'+day(i)+ico(w?.icon||'cloud')+'<small>'+(w?w.high+'° / '+w.low+'°':'高低溫待更新')+'</small></div>').join('')+'</div><p>'+config.weatherInfo+'</p><p>落雨優先安排同區室內活動。遇停駛先留喺安全地方，再查當日班次。</p>'+src(3))}
+
 const pages={tottori,umeda,kai,matsue,ginka,overview:home,daily,stay,transport,packing,map:itineraryMap,arrival,bookings,more,budget,backup,weather:dailyWeather,ideas:dailyWeather,emergency:()=>card(head('緊急求助')+phone+'<p>遺失證件先報警，保留紀錄，再聯絡入境處。失卡經銀行官方渠道停卡。</p>'+src(5)),sources:()=>card(head('官方資料來源')+'<div class="refs">'+config.sources.map((x,i)=>src(i)).join('')+'</div>')};
 let current='overview';
 function render(){let id=location.hash.slice(1);current=Object.hasOwn(pages,id)?id:'overview';chrome(current);$('#view').innerHTML=pages[current]();if(blocked)$('.alert').textContent='未能讀取本機資料，請先匯出備份。'}
@@ -1706,7 +2049,7 @@ document.addEventListener('change',async e=>{
  if(b.id==='import'){try{let f=b.files[0];if(!f||f.size>1000000)throw Error();let j=JSON.parse(await f.text());if(j.trip_id!==config.trip_id||j.schema!==1)throw Error();restore(j.state);save();$('#result').textContent='已匯入個人紀錄'}catch{$('#result').textContent='請選擇呢個旅程嘅有效 JSON 備份。'}b.value=''}
 });
 const sheet=(a,b)=>'<section class="sheet">'+head(a)+b+'</section>';
-function printView(){return sheet(config.tripName+' ｜ 準備清單',card(tasks().map(t=>tick(t,t[3])).join('')))+sheet('1/10 ｜ 日本時間 · 兩段 JR 已劃位',chart()+'<div class="pair">'+config.railOptions.map((k,i)=>card(head(k)+railway(i))).join('')+'</div><p>其他班次為未劃位備案。'+P.scope+'</p>')+sheet('到達卡及機票',arrival(true)+bookings())+sheet('1/11 – 12 ｜ 銀花接送',ginka())+sheet('1/12 ｜ 鳥取半日遊',tottori())+sheet('1/12 – 14 ｜ 松江住宿',matsue())+sheet('1/14 ｜ 松江市內候選景點',excursion())+sheet('1/14 – 15 ｜ 玉造溫泉及八雲 24',kai())+sheet('1/15 – 17 ｜ 大阪梅田',umeda())+sheet('每日行程',D.map((d,i)=>line('calendar',day(i)+'　'+d.name,d.sub)).join('')+card('<h3>JR Pass · 1/10–16</h3><p>'+P.collect+'</p><p>1/17 機場交通另計。</p>'))+sheet('旅程開支',expensePanel())+sheet('預算及緊急求助','<div class="pair">'+card(summary('HKD'))+card(summary('JPY'))+'</div>'+card(phone))}
+function printView(){return sheet(config.tripName+' ｜ 準備清單',card(tasks().map(t=>tick(t,t[3])).join('')))+sheet('1/10 ｜ 日本時間 · 兩段 JR 已劃位',chart()+'<div class="pair">'+config.railOptions.map((k,i)=>card(head(k)+railway(i))).join('')+'</div><p>其他班次為未劃位備案。'+P.scope+'</p>')+sheet('到達卡及機票',arrival(true)+bookings())+sheet('1/11 – 12 ｜ 銀花接送',ginka())+sheet('1/12 ｜ 鳥取半日遊',tottori())+sheet('1/12 – 14 ｜ 松江住宿',matsue())+sheet('1/14 ｜ 松江市內候選景點',excursion())+sheet('1/14 – 15 ｜ 玉造溫泉及八雲 24',kai())+sheet('1/15 – 17 ｜ 大阪梅田',umeda())+sheet('每日行程',D.map((d,i)=>line('calendar',day(i)+'　'+d.name,d.sub)).join('')+card('<h3>JR Pass · 1/10–16</h3><p>'+P.collect+'</p><p>1/17 機場交通另計。</p>'))+sheet('旅程開支',expensePanel())+sheet('預算及緊急求助','<div class="pair">'+card(summary('HKD'))+card(summary('JPY'))+'</div>'+card(phone))+sheet('旅程天氣 · 日本時間',dailyWeather())}
 const clean='<!doctype html>'+document.documentElement.outerHTML;
 window.onbeforeprint=()=>$('.print').innerHTML=printView();
 window.onhashchange=()=>{render();scrollTo(0,0)};render();setInterval(()=>$('#count').textContent=count(),60000)
