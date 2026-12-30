@@ -358,7 +358,7 @@ const config={
      "id": "ginka-station",
      "time": "16:15 首選 · 17:15 備案（JST）",
      "title": "JR 城崎溫泉站 → 銀花",
-     "state": "到站後有 67 分鐘 · 接車未預約"
+     "state": "酒店回覆時間有出入 · 16:15 待確認"
     },
     {
      "id": "ginka-in",
@@ -395,7 +395,7 @@ const config={
      "id": "ginka-dropoff",
      "time": "09:30 JST 候選",
      "title": "銀花 → JR 城崎溫泉站",
-     "state": "送站未預約 · 要否預約待確認"
+     "state": "早餐時安排 · 09:30 未確認"
     },
     {
      "id": "d12-plan",
@@ -695,7 +695,7 @@ const config={
    "train",
    "交通",
    "核對銀花接送",
-   "1/11 16:15 接車待確認 · 1/12 09:30 送站候選",
+   "1/11 16:15 待確認 · 1/12 早餐安排送站",
    1
   ],
   [
@@ -1169,10 +1169,10 @@ const config={
   "access": "JR 城崎温泉駅到酒店約 10 分鐘，可乘的士或預約接送。",
   "pickup": "14:15、15:15、16:15、17:15、18:15",
   "pickupRule": "限 8 人，須事先預約，無預約不開車。",
-  "candidate": "首選 16:15 車站接車。15:08 到站後相隔 67 分鐘，兩個座位同集合點待酒店確認。 17:15 接車係備案，亦未預約。",
+  "candidate": "首選 16:15 車站接車。15:08 到站後相隔 67 分鐘。酒店回覆時間有出入，兩位嘅 16:15 接車仍未確認。 集合點按酒店指示係 JR 城崎溫泉站前迴旋處（站前 rotary）。 17:15 接車係備案，亦未預約。",
   "dropoff": "09:00、09:30、10:00、10:30、11:00",
-  "dropRule": "早上只送客到站。銀花 09:30 送往 JR 城崎溫泉站係候選，未預約。要唔要提前預約，待酒店確認。",
-  "shuttleNote": "官網未列車費及確實集合點。交通或天氣可能影響服務。"
+  "dropRule": "早上只送客到站。酒店會喺早餐時問想幾點送站。建議 09:30 出發，方便趕 10:49 濱風 1 號。09:30 仍係候選，時間未確認。",
+  "shuttleNote": "官網未列車費。交通或天氣可能影響服務。"
  },
  "matsue": {
   "name": "御宿 野乃松江",
@@ -1229,14 +1229,15 @@ const config={
    "status": "已劃位"
   },
   "transfer": "豐岡預留 18 分鐘轉車，可行 JR 連絡通道。兩段鐵路均適用關西＆山陰周遊券。",
-  "pickup": "首選 16:15 車站接車。15:08 到站後相隔 67 分鐘，兩個座位同集合點待酒店確認。",
+  "pickup": "首選 16:15 車站接車。15:08 到站後相隔 67 分鐘。酒店回覆時間有出入，兩位嘅 16:15 接車仍未確認。",
   "fallback": "17:15 接車係備案，亦未預約。",
   "notice": "1/11 係日本公眾假期（成人之日）。丹鐵時刻按公布資料列為候選，出發前再查當日營運。",
   "links": [
    27,
    28,
    29
-  ]
+  ],
+  "meeting": "集合點按酒店指示係 JR 城崎溫泉站前迴旋處（站前 rotary）。"
  },
  "umeda": {
   "name": "大阪梅田－維拉芳泉大酒店",
@@ -1628,8 +1629,8 @@ function jan11Journey(){
  card(line('train',r.upstream.name,r.upstream.route,badge(r.upstream.status,'warn'))+
   line('train',r.train.name,r.train.route,badge(r.train.status,'ok'))+
   '<p>'+r.transfer+'</p>','pad')+
- card(head('銀花接車','',badge('未預約','warn'))+
-  '<p class="notice">'+r.pickup+'</p><p>'+r.fallback+'</p>'+
+ card(head('銀花接車','',badge('16:15 未確認','warn'))+
+  '<p class="notice">'+r.pickup+'</p><p>'+r.meeting+'</p><p>'+r.fallback+'</p>'+
   '<p class="muted">'+r.notice+'</p>'+
   actions(...r.links.map(i=>src(i))),'pad');
 }
@@ -1643,8 +1644,8 @@ function ginkaHotel(){
  const times=(list)=>'<div class="actions">'+list.split('、').map(t=>badge(t)).join('')+'</div>';
  return head('銀花接送','ぎんか',badge('日本時間 JST'))+
  card('<h3 lang="ja">'+g.name+'</h3><small>'+g.en+'</small><p lang="ja">'+g.address+'</p>'+actions(btn(g.map,'酒店地圖','btn solid'),btn('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('JR 城崎温泉駅 兵庫県'),'車站地圖'),src(20))+'<p>'+g.access+'</p>')+
- '<div class="cols pad">'+card(head('1/11  接車','',badge('未預約','warn'))+'<h3>JR 城崎溫泉站 → 銀花</h3>'+times(g.pickup)+'<p>'+g.pickupRule+'</p>')+
- card(head('1/12  送站','',badge('未預約','warn'))+'<h3>銀花 → JR 城崎溫泉站</h3>'+times(g.dropoff)+'<p>'+g.dropRule+'</p><small>'+g.shuttleNote+'</small>')+'</div>'+
+ '<div class="cols pad">'+card(head('1/11  接車','',badge('16:15 未確認','warn'))+'<h3>JR 城崎溫泉站 → 銀花</h3>'+times(g.pickup)+'<p>'+g.pickupRule+'</p>')+
+ card(head('1/12  送站','',badge('早餐時安排','warn'))+'<h3>銀花 → JR 城崎溫泉站</h3>'+times(g.dropoff)+'<p>'+g.dropRule+'</p><small>'+g.shuttleNote+'</small>')+'</div>'+
  actions('<button class="btn" data-day="1">1/11 行程</button>','<button class="btn" data-day="2">1/12 行程</button>',link('stay','逐晚住宿'))
 }
 
