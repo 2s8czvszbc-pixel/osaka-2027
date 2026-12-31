@@ -50,6 +50,13 @@ main{margin-left:var(--aside);padding:0 clamp(15px,1.75vw,34px) 12px}.wrap{max-w
 .wx-source-times summary{cursor:pointer;padding:4px 0}
 @media(max-width:620px){.wx-days{grid-template-columns:minmax(0,1fr)}.wx-day{padding:12px 14px}.wx-overview small{font-size:.65rem}}
 @media print{.wx-days{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.wx-day{padding:6px 10px}.wx-day .wx-place{padding:4px 0;margin-top:4px}.wx-trend li{padding:3px 0}}
+/* Weathernews is visually separate from JMA data. */
+.wx-city-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wx-city-day{border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0;break-inside:avoid}
+.wx-city-day h3{margin:0;color:var(--red)}
+.wx-city-day .wx-trend{margin:4px 0 0}
+.wx-city-day .textlink{white-space:normal}
+@media(max-width:620px){.wx-city-days{grid-template-columns:minmax(0,1fr)}}
 </style></head>
 <body><aside></aside><main><div class="wrap"><header class="mast"></header><div id="view"></div><footer class="foot"></footer></div></main><nav class="mobile" aria-label="手機導覽"></nav><div class="alert" role="status"></div><div class="print"></div>
 <script>
@@ -1087,7 +1094,7 @@ const config={
   4
  ],
  "weather": {
-  "checkedAt": "2026-12-30T20:00+09:00",
+  "checkedAt": "2026-12-31T17:20+09:00",
   "areas": {
    "osaka": {
     "shortArea": "大阪府",
@@ -1135,39 +1142,39 @@ const config={
   "sources": [
    {
     "area": "osaka",
-    "shortIssued": "2026-12-30T17:00:00+09:00",
-    "weeklyIssued": "2026-12-30T17:00:00+09:00",
-    "weeklyThrough": "2027-01-06"
+    "shortIssued": "2026-12-31T17:00:00+09:00",
+    "weeklyIssued": "2026-12-31T17:00:00+09:00",
+    "weeklyThrough": "2027-01-07"
    },
    {
     "area": "miyazu",
-    "shortIssued": "2026-12-30T17:00:00+09:00",
-    "weeklyIssued": "2026-12-30T17:00:00+09:00",
-    "weeklyThrough": "2027-01-06"
+    "shortIssued": "2026-12-31T17:00:00+09:00",
+    "weeklyIssued": "2026-12-31T17:00:00+09:00",
+    "weeklyThrough": "2027-01-07"
    },
    {
     "area": "kinosaki",
-    "shortIssued": "2026-12-30T17:00:00+09:00",
-    "weeklyIssued": "2026-12-30T17:00:00+09:00",
-    "weeklyThrough": "2027-01-06"
+    "shortIssued": "2026-12-31T17:00:00+09:00",
+    "weeklyIssued": "2026-12-31T17:00:00+09:00",
+    "weeklyThrough": "2027-01-07"
    },
    {
     "area": "tottori",
-    "shortIssued": "2026-12-30T17:00:00+09:00",
-    "weeklyIssued": "2026-12-30T17:00:00+09:00",
-    "weeklyThrough": "2027-01-06"
+    "shortIssued": "2026-12-31T17:00:00+09:00",
+    "weeklyIssued": "2026-12-31T17:00:00+09:00",
+    "weeklyThrough": "2027-01-07"
    },
    {
     "area": "matsue",
-    "shortIssued": "2026-12-30T17:00:00+09:00",
-    "weeklyIssued": "2026-12-30T17:00:00+09:00",
-    "weeklyThrough": "2027-01-06"
+    "shortIssued": "2026-12-31T17:00:00+09:00",
+    "weeklyIssued": "2026-12-31T17:00:00+09:00",
+    "weeklyThrough": "2027-01-07"
    },
    {
     "area": "okayama",
-    "shortIssued": "2026-12-30T17:00:00+09:00",
-    "weeklyIssued": "2026-12-30T17:00:00+09:00",
-    "weeklyThrough": "2027-01-06"
+    "shortIssued": "2026-12-31T17:00:00+09:00",
+    "weeklyIssued": "2026-12-31T17:00:00+09:00",
+    "weeklyThrough": "2027-01-07"
    }
   ],
   "days": [
@@ -1285,76 +1292,199 @@ const config={
   "outlook": [
    {
     "area": "osaka",
-    "start": "2027-01-09",
-    "end": "2027-01-13",
+    "start": "2027-01-10",
+    "end": "2027-01-14",
     "overlap": [
      "2027-01-10"
     ],
-    "high": 10,
+    "high": 11,
     "low": 4,
-    "highRank": "接近常年",
-    "lowRank": "接近常年",
-    "dataUpdated": "2026-12-30T17:00+09:00"
+    "highRank": "明顯偏高",
+    "lowRank": "偏高",
+    "dataUpdated": "2026-12-31T17:00+09:00"
    },
    {
     "area": "miyazu",
-    "start": "2027-01-09",
-    "end": "2027-01-13",
+    "start": "2027-01-10",
+    "end": "2027-01-14",
     "overlap": [
      "2027-01-10",
      "2027-01-11"
     ],
-    "high": 9,
-    "low": 1,
-    "highRank": "接近常年",
-    "lowRank": "接近常年",
-    "dataUpdated": "2026-12-30T17:00+09:00"
+    "high": 10,
+    "low": 2,
+    "highRank": "明顯偏高",
+    "lowRank": "偏高",
+    "dataUpdated": "2026-12-31T17:00+09:00"
    },
    {
     "area": "kinosaki",
-    "start": "2027-01-09",
-    "end": "2027-01-13",
+    "start": "2027-01-10",
+    "end": "2027-01-14",
     "overlap": [
      "2027-01-11",
      "2027-01-12"
     ],
-    "high": 8,
-    "low": 1,
-    "highRank": "接近常年",
+    "high": 10,
+    "low": 2,
+    "highRank": "明顯偏高",
     "lowRank": "偏高",
-    "dataUpdated": "2026-12-30T17:00+09:00"
+    "dataUpdated": "2026-12-31T17:00+09:00"
    },
    {
     "area": "tottori",
-    "start": "2027-01-09",
-    "end": "2027-01-13",
+    "start": "2027-01-10",
+    "end": "2027-01-14",
     "overlap": [
      "2027-01-12"
     ],
-    "high": 9,
+    "high": 11,
     "low": 2,
-    "highRank": "接近常年",
-    "lowRank": "接近常年",
-    "dataUpdated": "2026-12-30T17:00+09:00"
+    "highRank": "明顯偏高",
+    "lowRank": "偏高",
+    "dataUpdated": "2026-12-31T17:00+09:00"
    },
    {
     "area": "matsue",
-    "start": "2027-01-09",
-    "end": "2027-01-13",
+    "start": "2027-01-10",
+    "end": "2027-01-14",
     "overlap": [
      "2027-01-12",
-     "2027-01-13"
+     "2027-01-13",
+     "2027-01-14"
     ],
-    "high": 9,
-    "low": 2,
-    "highRank": "接近常年",
-    "lowRank": "接近常年",
-    "dataUpdated": "2026-12-30T17:00+09:00"
+    "high": 11,
+    "low": 3,
+    "highRank": "明顯偏高",
+    "lowRank": "偏高",
+    "dataUpdated": "2026-12-31T17:00+09:00"
    }
   ],
   "outlookStatus": "current",
+  "outlookIssue": "2026-12-31T14:30+09:00",
   "outlookUrl": "https://www.data.jma.go.jp/cpd/twoweek/",
-  "warningUrl": "https://www.jma.go.jp/bosai/warning/"
+  "warningUrl": "https://www.jma.go.jp/bosai/warning/",
+  "extended": {
+   "checkedAt": "2026-12-31T17:20+09:00",
+   "status": "current",
+   "pageDate": "2026-12-31",
+   "sourceThrough": "2027-01-14",
+   "days": [
+    {
+     "date": "2027-01-10",
+     "locations": [
+      {
+       "high": 11,
+       "low": 3,
+       "pop": 20,
+       "confidence": null,
+       "name": "大阪市",
+       "url": "https://weathernews.jp/onebox/tenki/osaka/27100/week.html"
+      },
+      {
+       "high": 10,
+       "low": 2,
+       "pop": 30,
+       "confidence": null,
+       "name": "泉佐野（關西機場近郊）",
+       "url": "https://weathernews.jp/onebox/tenki/osaka/27213/week.html"
+      },
+      {
+       "high": 10,
+       "low": 1,
+       "pop": 30,
+       "confidence": null,
+       "name": "宮津市",
+       "url": "https://weathernews.jp/onebox/tenki/kyoto/26205/week.html"
+      }
+     ]
+    },
+    {
+     "date": "2027-01-11",
+     "locations": [
+      {
+       "high": 11,
+       "low": 2,
+       "pop": 30,
+       "confidence": "D",
+       "name": "宮津市",
+       "url": "https://weathernews.jp/onebox/tenki/kyoto/26205/week.html"
+      },
+      {
+       "high": 11,
+       "low": 1,
+       "pop": 30,
+       "confidence": "D",
+       "name": "豐岡（城崎溫泉參考）",
+       "url": "https://weathernews.jp/onebox/tenki/hyogo/28209/week.html"
+      }
+     ]
+    },
+    {
+     "date": "2027-01-12",
+     "locations": [
+      {
+       "high": 9,
+       "low": 4,
+       "pop": 60,
+       "confidence": "D",
+       "name": "豐岡（城崎溫泉參考）",
+       "url": "https://weathernews.jp/onebox/tenki/hyogo/28209/week.html"
+      },
+      {
+       "high": 10,
+       "low": 4,
+       "pop": 60,
+       "confidence": "D",
+       "name": "鳥取市",
+       "url": "https://weathernews.jp/onebox/tenki/tottori/31201/week.html"
+      },
+      {
+       "high": 9,
+       "low": 4,
+       "pop": 70,
+       "confidence": "E",
+       "name": "松江市",
+       "url": "https://weathernews.jp/onebox/tenki/shimane/32201/week.html"
+      }
+     ]
+    },
+    {
+     "date": "2027-01-13",
+     "locations": [
+      {
+       "high": 9,
+       "low": 3,
+       "pop": 60,
+       "confidence": "D",
+       "name": "出雲市",
+       "url": "https://weathernews.jp/onebox/tenki/shimane/32203/week.html"
+      },
+      {
+       "high": 8,
+       "low": 3,
+       "pop": 60,
+       "confidence": "D",
+       "name": "松江市",
+       "url": "https://weathernews.jp/onebox/tenki/shimane/32201/week.html"
+      }
+     ]
+    },
+    {
+     "date": "2027-01-14",
+     "locations": [
+      {
+       "high": 9,
+       "low": 2,
+       "pop": 40,
+       "confidence": "E",
+       "name": "松江市",
+       "url": "https://weathernews.jp/onebox/tenki/shimane/32201/week.html"
+      }
+     ]
+    }
+   ]
+  }
  },
  "labels": [
   [
@@ -1778,7 +1908,7 @@ function weather(){
  return card(head('天氣','てんき',link('weather','旅程天氣','textlink'))+
   '<div class="forecast wx-overview">'+w.days.map(d=>'<div>'+wxDate(d.date)+ico('cloud')+
    '<small>'+(d.places.every(p=>p.forecast)?'有預報':d.places.some(p=>p.forecast)?'部分':'待發布')+'</small></div>').join('')+
-  '</div><p class="muted">'+(wxCount()?'按日睇途經地區。':w.outlook.length?'已查到五日平均氣溫展望。':'逐日預報待發布。')+
+  '</div><p class="muted">'+(wxCount()?'按日睇途經地區。':w.extended?.days.length?'已有 Weathernews 早期參考。':w.outlook.length?'已查到五日平均氣溫展望。':'逐日預報待發布。')+
   ' · '+wxTime(w.checkedAt)+' JST 核對</p>','weather');
 }
 function wxPlace(place){
@@ -1808,8 +1938,30 @@ function wxOutlook(){
     ' · 旅程重疊 '+overlap+'</small></div><div><strong>'+row.high+'° / '+row.low+'°C</strong>'+
     '<small>平均最高／最低</small></div></li>';
   }).join('')+'</ul>'+
-  '<p class="muted">資料檔更新 '+[...new Set(w.outlook.map(r=>wxTime(r.dataUpdated)))].join('、')+
-  ' JST。JMA 一般 14:30 發布，14:45 後可查。</p>'+btn(w.outlookUrl,'JMA 兩週氣溫展望','textlink'),'pad');
+  '<p class="muted">資料檔批次 '+[...new Set(w.outlook.map(r=>wxDate(r.dataUpdated)+' '+r.dataUpdated.slice(11,13)+' 時'))].join('、')+
+  ' JST。'+(w.outlookIssue?' JMA 概況 '+wxTime(w.outlookIssue)+' JST 發布。':' JMA 一般 14:30 發布，14:45 後可查。')+
+  '</p>'+btn(w.outlookUrl,'JMA 兩週氣溫展望','textlink'),'pad');
+}
+function wxCommercial(){
+ const w=config.weather.extended;
+ if(!w?.days.length)return '';
+ const ranges=w.days.map(d=>wxDate(d.date));
+ const status=w.status==='cached'?'上次資料':'早期參考';
+ const prep='<p>Weathernews 城市逐日預報 · 提早多日，參考度較低。</p>'+
+  '<p class="muted">'+wxTime(w.checkedAt)+' JST 核對 · 原頁日期 '+wxDate(w.pageDate)+
+  ' · 原頁最遠至 '+wxDate(w.sourceThrough)+'</p>';
+ return card(head('Weathernews 早期參考','',badge(status,'warn'))+prep+
+  '<p class="muted">數字依次為最高／最低。信賴度係原頁對會否降水嘅分級，A 高、E 低。</p>'+
+  '<div class="wx-city-days">'+w.days.map(d=>'<section class="wx-city-day" aria-label="'+wxDate(d.date)+
+  ' Weathernews"><h3>'+wxDate(d.date)+'</h3><ul class="wx-trend">'+d.locations.map(p=>
+   '<li><div>'+btn(p.url,wxEsc(p.name),'textlink')+'</div><div><strong>'+
+   p.high+'° / '+p.low+'°C</strong>'+
+   (p.pop!==null?'<small>降水 '+p.pop+'%</small>':'')+
+   (p.confidence?'<small>信賴度 '+p.confidence+'</small>':'')+'</div></li>').join('')+
+   '</ul></section>').join('')+'</div>'+
+  '<p class="muted">'+ranges[0]+'–'+ranges.at(-1)+' 有早期參考。'+
+   (w.sourceThrough<config.weather.days.at(-1).date?' 1/15–17 嘅早期資料待發布。':'')+
+   ' 出發前再查 JMA 預報同交通營運。</p>','pad wx-commercial');
 }
 function dailyWeather(){
  const w=config.weather,n=wxCount();
@@ -1833,7 +1985,7 @@ function dailyWeather(){
    return '<section class="card wx-day" aria-label="'+wxDate(d.date)+' 天氣">'+
     '<div class="wx-day-title"><h3>'+wxDate(d.date)+'（'+['日','一','二','三','四','五','六','日'][index]+'）</h3>'+
     badge(status,ready?'ok':'warn')+'</div>'+d.places.map(wxPlace).join('')+'</section>';
-  }).join('')+'</div>'+wxOutlook();
+  }).join('')+'</div>'+wxCommercial()+wxOutlook();
 }
 function chart(){
  let points=config.stops.map(t=>t.slice(3,5).join(','));
