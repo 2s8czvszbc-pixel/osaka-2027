@@ -1607,8 +1607,8 @@ const config={
   "dates": "1/14 – 1/15 · 1 晚",
   "address": "〒699-0201 島根県松江市玉湯町玉造1237",
   "map": "https://www.google.com/maps/search/?api=1&query=%E7%95%8C%20%E7%8E%89%E9%80%A0%20%E5%B3%B6%E6%A0%B9%E7%9C%8C%E6%9D%BE%E6%B1%9F%E5%B8%82%E7%8E%89%E6%B9%AF%E7%94%BA%E7%8E%89%E9%80%A01237",
-  "access": "JR 松江站搭山陰本線約 25 分鐘到玉造溫泉站，再轉巴士或的士約 10 分鐘。未計等車時間。",
-  "ride": "酒店建議預先約的士。車次、的士均未預訂。",
+  "access": "JR 松江站搭山陰本線約 25 分鐘到 JR 玉造溫泉站，再轉一畑巴士 62 或的士。",
+  "ride": "酒店確認接駁車服務已於 2016 年停止。",
   "feature": "官網列明全館客房設露天浴池。"
  },
  "boat": {
@@ -1778,22 +1778,22 @@ const config={
  "tamatsukuriTransit": {
   "outbound": [
    [
-    "大橋北詰・カラコロ口東 13:44／JR 松江駅⑤ 13:50",
+    "大橋北詰・カラコロ東 13:44／JR 松江駅⑤ 13:50",
     "姫神広場 14:17"
    ],
    [
-    "大橋北詰・カラコロ口東 14:44／JR 松江駅⑤ 14:50",
+    "大橋北詰・カラコロ東 14:44／JR 松江駅⑤ 14:50",
     "姫神広場 15:17"
    ]
   ],
   "inbound": [
    [
     "玉造温泉（巴士總站） 11:00",
-    "JR 松江駅③ 11:30／大橋北詰・カラコロ口東 11:35"
+    "JR 松江駅③ 11:30／大橋北詰・カラコロ東 11:35"
    ],
    [
     "玉造温泉（巴士總站） 12:35",
-    "JR 松江駅③ 13:05／大橋北詰・カラコロ口東 13:10"
+    "JR 松江駅③ 13:05／大橋北詰・カラコロ東 13:10"
    ]
   ],
   "walk": "姫神広場落車，行約 3–5 分鐘（約 250 米）到界 玉造。",
@@ -1805,7 +1805,33 @@ const config={
    45,
    46,
    47
-  ]
+  ],
+  "direct": "如果由松江市區出發，巴士 62 直達姫神広場，少一次轉車。",
+  "station": {
+   "route": "由 JR 玉造溫泉站行約 3 分鐘到玉造温泉駅入口，搭往玉造温泉嘅一畑巴士 62，喺姫神広場落車。車程約 5 分鐘，每人單程 ¥170。",
+   "times": [
+    [
+     "13:12",
+     "13:17"
+    ],
+    [
+     "14:12",
+     "14:17"
+    ],
+    [
+     "15:12",
+     "15:17"
+    ],
+    [
+     "16:12",
+     "16:17"
+    ]
+   ],
+   "taxi": "普通的士約 ¥1,000／車。日本交通為界 玉造住客提供定額 ¥850／車／單程，可安排來回。",
+   "arrange": "建議提前預約。訂車或上車時話畀司機知入住界 玉造，車資直接畀司機。",
+   "phone": "+81 852-62-0121",
+   "official": "https://hoshinoresorts.com/en/hotels/kaitamatsukuri/access/"
+  }
  },
  "day15Rail": {
   "date": "2027-01-15",
@@ -2068,8 +2094,15 @@ function tamatsukuriTransport(){
  const t=config.tamatsukuriTransit;
  return card(head('1/14 松江去玉造溫泉','一畑巴士 62',badge('候選','warn'))+
   t.outbound.map(([boarding,arrival])=>line('train',arrival,boarding)).join('')+
-  '<p>'+t.walk+'</p><p>'+t.fare+'</p><p class="muted">'+t.note+'</p>'+
+  '<p>'+t.direct+'</p><p>'+t.walk+'</p><p>'+t.fare+'</p><p class="muted">'+t.note+'</p>'+
   actions(btn(t.walkMap,'落車後步行地圖'),src(t.sources[0]),src(t.sources[2])),'pad')+
+  card(head('JR 玉造溫泉站起步','1/14 · 巴士 62',badge('候選','warn'))+
+   '<p>'+t.station.route+'</p>'+
+   t.station.times.map(([depart,arrive])=>line('train',depart+' → '+arrive+' JST','玉造温泉駅入口 → 姫神広場',depart==='14:12'?badge('配合 14:30 入住','ok'):'')).join('')+
+   '<p>'+t.walk+'</p><p class="muted">'+t.note+'</p>'+actions(src(t.sources[0]),btn(t.walkMap,'落車後步行地圖')),'pad')+
+  card(head('的士備案','JR 玉造溫泉站',badge('未預約','warn'))+
+   '<p>'+t.station.taxi+'</p><p>'+t.station.arrange+'</p>'+
+   actions(btn('tel:'+t.station.phone.replaceAll(/[^\d+]/g,''),'日本交通 '+t.station.phone,'textlink'),btn(t.station.official,'界 玉造官方交通','textlink')),'pad')+
  day15Rail()+card(
   '<details><summary class="summary">行程改動先用 · 巴士 31 返松江</summary>'+
   t.inbound.map(([boarding,arrival])=>line('train',boarding,arrival)).join('')+
