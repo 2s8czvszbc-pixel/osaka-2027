@@ -1094,7 +1094,7 @@ const config={
   4
  ],
  "weather": {
-  "checkedAt": "2026-12-31T17:20+09:00",
+  "checkedAt": "2027-01-01T05:51+09:00",
   "areas": {
    "osaka": {
     "shortArea": "大阪府",
@@ -1142,37 +1142,37 @@ const config={
   "sources": [
    {
     "area": "osaka",
-    "shortIssued": "2026-12-31T17:00:00+09:00",
+    "shortIssued": "2027-01-01T05:00:00+09:00",
     "weeklyIssued": "2026-12-31T17:00:00+09:00",
     "weeklyThrough": "2027-01-07"
    },
    {
     "area": "miyazu",
-    "shortIssued": "2026-12-31T17:00:00+09:00",
+    "shortIssued": "2027-01-01T05:00:00+09:00",
     "weeklyIssued": "2026-12-31T17:00:00+09:00",
     "weeklyThrough": "2027-01-07"
    },
    {
     "area": "kinosaki",
-    "shortIssued": "2026-12-31T17:00:00+09:00",
+    "shortIssued": "2027-01-01T05:00:00+09:00",
     "weeklyIssued": "2026-12-31T17:00:00+09:00",
     "weeklyThrough": "2027-01-07"
    },
    {
     "area": "tottori",
-    "shortIssued": "2026-12-31T17:00:00+09:00",
+    "shortIssued": "2027-01-01T05:00:00+09:00",
     "weeklyIssued": "2026-12-31T17:00:00+09:00",
     "weeklyThrough": "2027-01-07"
    },
    {
     "area": "matsue",
-    "shortIssued": "2026-12-31T17:00:00+09:00",
+    "shortIssued": "2027-01-01T05:00:00+09:00",
     "weeklyIssued": "2026-12-31T17:00:00+09:00",
     "weeklyThrough": "2027-01-07"
    },
    {
     "area": "okayama",
-    "shortIssued": "2026-12-31T17:00:00+09:00",
+    "shortIssued": "2027-01-01T05:00:00+09:00",
     "weeklyIssued": "2026-12-31T17:00:00+09:00",
     "weeklyThrough": "2027-01-07"
    }
@@ -1365,10 +1365,10 @@ const config={
   "outlookUrl": "https://www.data.jma.go.jp/cpd/twoweek/",
   "warningUrl": "https://www.jma.go.jp/bosai/warning/",
   "extended": {
-   "checkedAt": "2026-12-31T17:20+09:00",
+   "checkedAt": "2027-01-01T05:51+09:00",
    "status": "current",
-   "pageDate": "2026-12-31",
-   "sourceThrough": "2027-01-14",
+   "pageDate": "2027-01-01",
+   "sourceThrough": "2027-01-15",
    "days": [
     {
      "date": "2027-01-10",
@@ -1405,16 +1405,16 @@ const config={
       {
        "high": 11,
        "low": 2,
-       "pop": 30,
-       "confidence": "D",
+       "pop": 40,
+       "confidence": null,
        "name": "宮津市",
        "url": "https://weathernews.jp/onebox/tenki/kyoto/26205/week.html"
       },
       {
        "high": 11,
        "low": 1,
-       "pop": 30,
-       "confidence": "D",
+       "pop": 40,
+       "confidence": null,
        "name": "豐岡（城崎溫泉參考）",
        "url": "https://weathernews.jp/onebox/tenki/hyogo/28209/week.html"
       }
@@ -1480,6 +1480,43 @@ const config={
        "confidence": "E",
        "name": "松江市",
        "url": "https://weathernews.jp/onebox/tenki/shimane/32201/week.html"
+      }
+     ]
+    },
+    {
+     "date": "2027-01-15",
+     "locations": [
+      {
+       "high": 11,
+       "low": 1,
+       "pop": 30,
+       "confidence": "D",
+       "name": "松江市（玉造溫泉參考）",
+       "url": "https://weathernews.jp/onebox/tenki/shimane/32201/week.html"
+      },
+      {
+       "high": 11,
+       "low": 1,
+       "pop": 30,
+       "confidence": "D",
+       "name": "安來市",
+       "url": "https://weathernews.jp/onebox/tenki/shimane/32206/week.html"
+      },
+      {
+       "high": 11,
+       "low": 0,
+       "pop": 50,
+       "confidence": "E",
+       "name": "岡山市",
+       "url": "https://weathernews.jp/onebox/tenki/okayama/33100/week.html"
+      },
+      {
+       "high": 11,
+       "low": 4,
+       "pop": 20,
+       "confidence": "D",
+       "name": "大阪市",
+       "url": "https://weathernews.jp/onebox/tenki/osaka/27100/week.html"
       }
      ]
     }
@@ -1972,6 +2009,8 @@ function wxCommercial(){
  const w=config.weather.extended;
  if(!w?.days.length)return '';
  const ranges=w.days.map(d=>wxDate(d.date));
+ const pending=config.weather.days.filter(d=>d.date>w.days.at(-1).date).map(d=>wxDate(d.date));
+ const pendingRange=pending.length>1?pending[0]+'–'+pending.at(-1):pending[0];
  const status=w.status==='cached'?'上次資料':'早期參考';
  const prep='<p>Weathernews 城市逐日預報 · 提早多日，參考度較低。</p>'+
   '<p class="muted">'+wxTime(w.checkedAt)+' JST 核對 · 原頁日期 '+wxDate(w.pageDate)+
@@ -1986,7 +2025,7 @@ function wxCommercial(){
    (p.confidence?'<small>信賴度 '+p.confidence+'</small>':'')+'</div></li>').join('')+
    '</ul></section>').join('')+'</div>'+
   '<p class="muted">'+ranges[0]+'–'+ranges.at(-1)+' 有早期參考。'+
-   (w.sourceThrough<config.weather.days.at(-1).date?' 1/15–17 嘅早期資料待發布。':'')+
+   (pendingRange?' '+pendingRange+' 嘅早期資料待發布。':'')+
    ' 出發前再查 JMA 預報同交通營運。</p>','pad wx-commercial');
 }
 function dailyWeather(){
